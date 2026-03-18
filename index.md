@@ -25,6 +25,7 @@
 ### Job
 #### Tencent - Algorithm Engineer (2025-Now)
 - LLM for GameAI
+- Native Multimodal Agents
 
 #### Ant Group - Algorithm Engineer (2021-2025)
 - LLM for Financial Agent (2023-2025)
@@ -35,13 +36,17 @@
 - Fund Recommendation System Based on Dynamic Graph (2021)
 
 ### Projects
-[1] [AutoLLM](https://github.com/haochen2115/AutoLLM)
+[1] [ClawBuddy, A cost-optimization plugin for OpenClaw. (2026)](https://github.com/haochen2115/clawbuddy)
 
-[2] [AgenticRL](https://github.com/haochen2115/AgenticRL)
 
-[3] [GPRM-APPO](https://github.com/haochen2115/GPRM-APPO)
+[2] [AgenticRL, A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement. (2025)](https://github.com/haochen2115/AgenticRL)
 
-[4] [GuidedDPO](https://github.com/haochen2115/GuidedDPO)
+[3] [GPRM-APPO, An Action-level PPO training framework using both Generative-CoT PRM and Dense PRM. (2025)](https://github.com/haochen2115/GPRM-APPO)
+
+[4] [GuidedDPO, Incorporating Hints to Guide LLM Training for Mathematical Problem Solving. (2024)](https://github.com/haochen2115/GuidedDPO)
+
+[5] [AutoLLM, Dynamic Parameter Merging and Training Method Optimization for Large Language Models. (2024)](https://github.com/haochen2115/AutoLLM)
+
 
 ### Publications
 [1] **Hao Chen** , Chengju Liu, and Qijun Chen. "Efficient and robust approaches for three-dimensional sound source recognition and localization using humanoid robots sensor arrays." International Journal of Advanced Robotic Systems 17.4 (2020): 1729881420941357.
@@ -55,7 +60,9 @@
 [5] Chenglin, Li, Qianglong Chen, Zhi Li, Feng Tao, Yicheng Li, **Hao Chen**, Fei Yu, and Yin Zhang. "Optimizing Instruction Synthesis: Effective Exploration of Evolutionary Space with Tree Search." In Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 1707-1721. 2024.
 
 ### Blogs
-[1] [Road To AGI](https://www.zhihu.com/column/c_1768575645033091072)
+[1] [Road To AGI @zhihu](https://www.zhihu.com/column/c_1768575645033091072)
+
+[2] [banana @xiaohongshu](https://www.xiaohongshu.com/user/profile/63be14260000000026005049)
 
 ### Contact
 
