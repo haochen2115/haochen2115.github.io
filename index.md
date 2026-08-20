@@ -8,6 +8,7 @@
 - Machine Learning 
 - Large Language Model
 - Emboided AI
+- RSI (Recursive Self-Improvement)
 - AGI, ASI
 
 ### Education
@@ -26,6 +27,7 @@
 #### Tencent - Algorithm Engineer (2025-Now)
 - LLM for GameAI
 - Native Multimodal Agents
+- RSI for GameAgent
 
 #### Ant Group - Algorithm Engineer (2021-2025)
 - LLM for Financial Agent (2023-2025)
@@ -36,28 +38,30 @@
 - Fund Recommendation System Based on Dynamic Graph (2021)
 
 ### Projects
-[1] [ClawBuddy, A cost-optimization plugin for OpenClaw. (2026)](https://github.com/haochen2115/clawbuddy)
+[1] [Evo-Observer, Co-Evolving the Feedback Loop of an Agent Harness. (2026)](https://github.com/haochen2115/evo-observer)
+
+[2] [ClawBuddy, A cost-optimization plugin for OpenClaw. (2026)](https://github.com/haochen2115/clawbuddy)
 
 
-[2] [AgenticRL, A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement. (2025)](https://github.com/haochen2115/AgenticRL)
+[3] [AgenticRL, A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement. (2025)](https://github.com/haochen2115/AgenticRL)
 
-[3] [GPRM-APPO, An Action-level PPO training framework using both Generative-CoT PRM and Dense PRM. (2025)](https://github.com/haochen2115/GPRM-APPO)
+[4] [GPRM-APPO, An Action-level PPO training framework using both Generative-CoT PRM and Dense PRM. (2025)](https://github.com/haochen2115/GPRM-APPO)
 
-[4] [GuidedDPO, Incorporating Hints to Guide LLM Training for Mathematical Problem Solving. (2024)](https://github.com/haochen2115/GuidedDPO)
+[5] [GuidedDPO, Incorporating Hints to Guide LLM Training for Mathematical Problem Solving. (2024)](https://github.com/haochen2115/GuidedDPO)
 
-[5] [AutoLLM, Dynamic Parameter Merging and Training Method Optimization for Large Language Models. (2024)](https://github.com/haochen2115/AutoLLM)
+[6] [AutoLLM, Dynamic Parameter Merging and Training Method Optimization for Large Language Models. (2024)](https://github.com/haochen2115/AutoLLM)
 
 
 ### Publications
-[1] **Hao Chen** , Chengju Liu, and Qijun Chen. "Efficient and robust approaches for three-dimensional sound source recognition and localization using humanoid robots sensor arrays." International Journal of Advanced Robotic Systems 17.4 (2020): 1729881420941357.
+[1] **Hao Chen** , Chengju Liu, and Qijun Chen. ["Efficient and robust approaches for three-dimensional sound source recognition and localization using humanoid robots sensor arrays."](https://doi.org/10.1177/1729881420941357) International Journal of Advanced Robotic Systems 17.4 (2020): 1729881420941357.
 
-[2] **Hao Chen**, Chengju Liu, and Qijun Chen. "Self-localization in highly dynamic environments based on dual-channel unscented particle filter." Robotica 39.7 (2021): 1216-1229.
+[2] **Hao Chen**, Chengju Liu, and Qijun Chen. ["Self-localization in highly dynamic environments based on dual-channel unscented particle filter."](https://doi.org/10.1017/S0263574720001046) Robotica 39.7 (2021): 1216-1229.
 
-[3] Hao Qian, Hongting Zhou, Qian Zhao, **Hao Chen**, Hongxiang Yao, Jingwei Wang, Ziqi Liu, Fei Yu, Zhiqiang Zhang, and Jun Zhou. "MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction." Proceedings of the AAAI Conference on Artificial Intelligence. Vol. 38. No. 13. 2024.
+[3] Hao Qian, Hongting Zhou, Qian Zhao, **Hao Chen**, Hongxiang Yao, Jingwei Wang, Ziqi Liu, Fei Yu, Zhiqiang Zhang, and Jun Zhou. ["MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction."](https://ojs.aaai.org/index.php/AAAI/article/view/29381) Proceedings of the AAAI Conference on Artificial Intelligence. Vol. 38. No. 13. 2024.
 
-[4] Feng, Tao, Yicheng Li, Li Chenglin, **Hao Chen**, Fei Yu, and Yin Zhang. "Teaching Small Language Models Reasoning through Counterfactual Distillation." In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pp. 5831-5842. 2024.
+[4] Feng, Tao, Yicheng Li, Li Chenglin, **Hao Chen**, Fei Yu, and Yin Zhang. ["Teaching Small Language Models Reasoning through Counterfactual Distillation."](https://aclanthology.org/2024.emnlp-main.333/) In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pp. 5831-5842. 2024.
 
-[5] Chenglin, Li, Qianglong Chen, Zhi Li, Feng Tao, Yicheng Li, **Hao Chen**, Fei Yu, and Yin Zhang. "Optimizing Instruction Synthesis: Effective Exploration of Evolutionary Space with Tree Search." In Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 1707-1721. 2024.
+[5] Chenglin, Li, Qianglong Chen, Zhi Li, Feng Tao, Yicheng Li, **Hao Chen**, Fei Yu, and Yin Zhang. ["Optimizing Instruction Synthesis: Effective Exploration of Evolutionary Space with Tree Search."](https://aclanthology.org/2024.findings-emnlp.93/) In Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 1707-1721. 2024.
 
 ### Blogs
 [1] [Road To AGI @zhihu](https://www.zhihu.com/column/c_1768575645033091072)
