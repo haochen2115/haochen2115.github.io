@@ -3,11 +3,16 @@
 - Born In 1998.02, China.
 - Located in Shanghai Now.
 
+### Highlights
+- Full-cycle LLM post-training in production: continue pretrain, SFT, DPO and PPO, shipped in a high-stakes financial domain.
+- Multimodal agents that perceive and act: VLM-based gameplay video understanding and agentic tool use.
+- Robotics background with real-hardware deployment: humanoid perception, localization and RL-based control.
+
 ### Research Interests
 - Artificial Intelligence
 - Machine Learning 
 - Large Language Model
-- Emboided AI
+- Embodied AI
 - RSI (Recursive Self-Improvement)
 - AGI, ASI
 
@@ -19,15 +24,16 @@
 - Be honored with National Scholarship (2019,2020)
 
 #### Tongji University - Bachelor - Control Science And Engineering (2014-2018)
-- [RL Behavior Control For Soccor Robot](https://github.com/haochen2115/Nao_Behavior_RL)
+- [RL Behavior Control For Soccer Robot](https://github.com/haochen2115/Nao_Behavior_RL)
 - [Robocup SPL China, Champion (2018)](https://rail.tongji.edu.cn/_upload/article/videos/4b/94/d21fb4bb478fb7cb86f7d8eccea5/921f8edc-3e54-4249-b954-350dd248a317.mp4)
 - Smart Car Racing Contest, First Place (2017)
 
 ### Job
 #### Tencent - Algorithm Engineer (2025-Now)
-- LLM for GameAI
-- Native Multimodal Agents
-- RSI for GameAgent
+- RSI for GameAgent (2026)
+- LLM/VLM for GameAI (2025)
+    - Agentic tool use
+    - GamePlay Video understanding
 
 #### Ant Group - Algorithm Engineer (2021-2025)
 - LLM for Financial Agent (2023-2025)
