@@ -1,5 +1,6 @@
 # GamePlayRSI
 
-用游戏测量模型的自我提升能力：同一个游戏能不能越玩越好，能不能把旧游戏的经验用到新游戏上。
+Measuring self-improvement with games: does a model get better the more it plays, and does it carry what it learned to a new game?
 
-报告见本仓库的 GitHub Pages 页面（`index.html`）。
+- Report (English): https://haochen2115.github.io/GamePlayRSI/
+- 报告（中文）: https://haochen2115.github.io/GamePlayRSI/zh.html
