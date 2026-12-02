@@ -2,7 +2,7 @@
 
 **Does practicing on a smaller model make a model better at improving itself?**
 
-**Read the report:** https://haochen2115.github.io/minimal-rsi/ ([English](https://haochen2115.github.io/minimal-rsi/en/) · [中文](https://haochen2115.github.io/minimal-rsi/zh/))
+**Read the report:** https://haochen2115.github.io/rsi/minimal-rsi/ ([English](https://haochen2115.github.io/rsi/minimal-rsi/en/) · [中文](https://haochen2115.github.io/rsi/minimal-rsi/zh/))
 
 ![One turn of the loop in the (I, T) plane](assets/figs/fig_plane.png)
 
@@ -21,7 +21,7 @@ This repository hosts the report only; the experiment code and run records are n
 
 **在更小的模型上练习，能让模型更擅长改进自己吗？**
 
-**阅读报告：** https://haochen2115.github.io/minimal-rsi/zh/
+**阅读报告：** https://haochen2115.github.io/rsi/minimal-rsi/zh/
 
 一个最小的、每一步都真实执行的递归自我改进闭环：9B 模型（Qwen3.5-9B）为带缺陷的 2B 模型设计训练方案，方案被执行、效果被测量，9B 在有效的方案上微调，然后为自己设计训练并接受这次训练。单一模型家族、仅监督微调、8 张 40GB GPU、完整两圈。一次更新让改进能力与任务能力同时上升（I +0.8 → +1.3，T +1.9）；更新后的模型自我设计加开发集选择达到 62.5%（比基座 +4.6，比不经练习的同一流程 +2.1）；自我设计的训练多数有害但可由开发集预测；没有外部输入的闭环只转一圈——自我改进在没有新信息时是压缩，不是扩展。
 
