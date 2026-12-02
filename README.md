@@ -2,7 +2,7 @@
 
 **Can a language-model agent notice its robot body wearing out, and cope?**
 
-**Read the report:** https://haochen2115.github.io/aging-arm/ ([English](https://haochen2115.github.io/aging-arm/en/) · [中文](https://haochen2115.github.io/aging-arm/zh/))
+**Read the report:** https://haochen2115.github.io/embodied-ai/aging-arm/ ([English](https://haochen2115.github.io/embodied-ai/aging-arm/en/) · [中文](https://haochen2115.github.io/embodied-ai/aging-arm/zh/))
 
 ![What the robot can use: the table at home, the front camera with detector boxes, the depth image and the wrist camera](assets/figs/en/senses.png)
 
@@ -21,7 +21,7 @@ This repository hosts the report only; the experiment code is not released.
 
 **大模型 agent 能察觉自己的身体在老化，并想办法应对吗？**
 
-**阅读报告：** https://haochen2115.github.io/aging-arm/zh/
+**阅读报告：** https://haochen2115.github.io/embodied-ai/aging-arm/zh/
 
 一个大模型 agent 在家里操控一台 SO-101 机械臂，连续十天（仿真），每天做 4 件家务。每隔几天，它的身体就悄悄变一次：关节打滑、电机磨损、相机被碰歪、维修装反电机、夹爪变弱。它只能用真机也有的感知，不训练任何参数。Claude Opus 5.5 把十天的家务完成率保持在 64%，接近每天直接拿到真实身体模型的对照组（67%）；Claude Haiku 5.5 是 27%，和完全不维护一样。
 
