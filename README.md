@@ -2,7 +2,7 @@
 
 Technical report by Hao Chen (haochen2115@gmail.com), October 2026.
 
-Read it at **https://haochen2115.github.io/rsi/nthgame-report/** ([中文版](https://haochen2115.github.io/rsi/nthgame-report/zh.html)).
+Read it at **https://haochen2115.github.io/rsi-notes/nthgame-report/** ([中文版](https://haochen2115.github.io/rsi-notes/nthgame-report/zh.html)).
 
 A self-programming agent built on a frozen vision-language model plays ten browser games from
 [GameWorld](https://arxiv.org/abs/2604.07429). It learns each game by writing its own code, but what it
