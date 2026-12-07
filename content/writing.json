@@ -31,7 +31,10 @@
       ],
       "type": "report",
       "tags": [
-        "RSI"
+        "RSI",
+        "Game",
+        "Memory",
+        "Post-training"
       ]
     },
     {
@@ -48,7 +51,9 @@
       ],
       "type": "report",
       "tags": [
-        "RSI"
+        "RSI",
+        "Post-training",
+        "LLM"
       ]
     },
     {
@@ -65,7 +70,8 @@
       ],
       "type": "report",
       "tags": [
-        "Embodied AI"
+        "Embodied AI",
+        "Agent"
       ]
     },
     {
@@ -82,7 +88,9 @@
       ],
       "type": "report",
       "tags": [
-        "Embodied AI"
+        "Embodied AI",
+        "Agent",
+        "Memory"
       ]
     },
     {
@@ -102,7 +110,10 @@
       ],
       "type": "report",
       "tags": [
-        "RSI"
+        "RSI",
+        "Game",
+        "Agent",
+        "Memory"
       ]
     },
     {
@@ -119,7 +130,8 @@
       ],
       "type": "report",
       "tags": [
-        "Embodied AI"
+        "Embodied AI",
+        "Agent"
       ]
     },
     {
@@ -129,7 +141,8 @@
       "title": "Evo-Observer",
       "desc": "Co-evolving the feedback loop of an agent harness.",
       "tags": [
-        "RSI"
+        "RSI",
+        "Agent"
       ],
       "links": [
         {
@@ -165,6 +178,8 @@
       "title": "GameMemo",
       "desc": "Remember at the right game: event-triggered memory for game companions.",
       "tags": [
+        "Game",
+        "Memory",
         "Agent"
       ],
       "links": [
@@ -185,7 +200,9 @@
       "title": "AgenticRL",
       "desc": "A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement.",
       "tags": [
-        "LLM"
+        "LLM",
+        "Agent",
+        "Post-training"
       ],
       "links": [
         {
@@ -201,7 +218,8 @@
       "title": "GPRM-APPO",
       "desc": "An action-level PPO training framework using both Generative-CoT PRM and Dense PRM.",
       "tags": [
-        "LLM"
+        "LLM",
+        "Post-training"
       ],
       "links": [
         {
@@ -217,7 +235,8 @@
       "title": "GuidedDPO",
       "desc": "Incorporating hints to guide LLM training for mathematical problem solving.",
       "tags": [
-        "LLM"
+        "LLM",
+        "Post-training"
       ],
       "links": [
         {
@@ -233,7 +252,8 @@
       "title": "AutoLLM",
       "desc": "Dynamic parameter merging and training method optimization for large language models.",
       "tags": [
-        "LLM"
+        "LLM",
+        "Post-training"
       ],
       "links": [
         {
