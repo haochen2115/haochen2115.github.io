@@ -134,8 +134,7 @@ def build_blog(d):
     script = FILTER_JS
     rows = "\n".join(row(d, p) for p in posts)
     body = f"""  <header class="page-head">
-    <h1>Blog</h1>
-    <p class="meta"><b>Reports</b> are experiments: a question, a setup, and what came out of it. <b>Essays</b> are analysis, opinions and reading notes. <b>Projects</b> are code. Click a tag to filter. Earlier writing is on <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a> and <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>.</p>{filters}
+    <h1>Blog</h1>{filters}
   </header>
   <section class="plain">
     <ol class="rows">
