@@ -3,6 +3,8 @@
     python3 tools/build.py                                          rebuild everything
     python3 tools/build.py new-post <slug> "Title" [report|essay]   start a post (default: essay)
 
+Entries of type "project" have an "href" (repo or page) instead of a slug and are not hosted here.
+
 It writes:
   - blog/index.html (the Blog tab: every post, reports and essays, newest first)
   - the "Recent Writing" list on the homepage, between the build:recent markers
@@ -67,18 +69,23 @@ def shell(title, description, active, body, script=""):
 # ---------------------------------------------------------------- rows
 
 def url(p):
-    return f"/blog/{p['slug']}/"
+    """Posts hosted here live at /blog/<slug>/; project entries point at href (repo or page)."""
+    return p["href"] if p.get("href") else f"/blog/{p['slug']}/"
 
 
-def row(d, p):
+def row(d, p, tag_buttons=True):
     types = {t["id"]: t["name"] for t in d["types"]}
-    topics = {t["id"]: t["name"] for t in d["topics"]}
-    topic = f'<span class="topic-tag">{e(topics[p["topic"]])}</span>' if p.get("topic") else ""
-    zh = f' <a class="zh" href="{url(p)}{p["zh"]}">中文</a>' if p.get("zh") else ""
-    desc = f"\n          <p>{e(p['desc'])}{zh}</p>" if p.get("desc") or zh else ""
-    return f"""      <li class="row" data-type="{p['type']}">
+    tags = "".join(
+        f'<button type="button" class="tag" data-tag="{e(t)}">{e(t)}</button>' if tag_buttons
+        else f'<span class="tag">{e(t)}</span>'
+        for t in p.get("tags", [])
+    )
+    links = ([{"label": "中文", "href": url(p) + p["zh"]}] if p.get("zh") else []) + p.get("links", [])
+    extra = "".join(f' <a class="extra" href="{e(l["href"])}">{e(l["label"])}</a>' for l in links)
+    desc = f"\n          <p>{e(p.get('desc', ''))}{extra}</p>" if p.get("desc") or extra else ""
+    return f"""      <li class="row" data-type="{p['type']}" data-tags="{e('|'.join(p.get('tags', [])))}">
         <span class="row-date">{p['date']}</span>
-        <div><a class="row-title" href="{url(p)}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span>{topic}{desc}</div>
+        <div><a class="row-title" href="{e(url(p))}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span>{tags}{desc}</div>
       </li>"""
 
 
@@ -90,20 +97,31 @@ def newest(d):
 
 FILTER_JS = """
 <script>
-document.querySelectorAll('.filters button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var t = b.dataset.type;
-    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    document.querySelectorAll('.rows .row').forEach(function (r) { r.hidden = t !== 'all' && r.dataset.type !== t; });
+(function () {
+  var type = 'all', tag = '';
+  var typeButtons = document.querySelectorAll('.filters [data-type]');
+  var tagChip = document.querySelector('.filters .active-tag');
+  function apply() {
+    typeButtons.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.type === type); });
+    tagChip.hidden = !tag;
+    tagChip.querySelector('span').textContent = tag;
+    document.querySelectorAll('.rows .row').forEach(function (r) {
+      r.hidden = (type !== 'all' && r.dataset.type !== type) || (tag && r.dataset.tags.split('|').indexOf(tag) < 0);
+    });
+  }
+  typeButtons.forEach(function (b) { b.addEventListener('click', function () { type = b.dataset.type; apply(); }); });
+  document.querySelectorAll('.rows .tag').forEach(function (b) {
+    b.addEventListener('click', function () { tag = tag === b.dataset.tag ? '' : b.dataset.tag; apply(); });
   });
-});
+  tagChip.addEventListener('click', function () { tag = ''; apply(); });
+})();
 </script>"""
 
 
 def build_blog(d):
     posts = newest(d)
     present = [t for t in d["types"] if any(p["type"] == t["id"] for p in posts)]
-    filters, script = "", ""
+    buttons = []
     if len(present) > 1:
         buttons = [f'<button type="button" data-type="all" aria-pressed="true">All <span>{len(posts)}</span></button>']
         buttons += [
@@ -111,12 +129,13 @@ def build_blog(d):
             f'<span>{sum(p["type"] == t["id"] for p in posts)}</span></button>'
             for t in present
         ]
-        filters = f'\n    <div class="filters">{"".join(buttons)}</div>'
-        script = FILTER_JS
+    buttons.append('<button type="button" class="active-tag" hidden title="Clear tag filter"><span></span> ×</button>')
+    filters = f'\n    <div class="filters">{"".join(buttons)}</div>'
+    script = FILTER_JS
     rows = "\n".join(row(d, p) for p in posts)
     body = f"""  <header class="page-head">
     <h1>Blog</h1>
-    <p class="meta"><b>Reports</b> are experiments: a question, a setup, and what came out of it. <b>Essays</b> are analysis, opinions and reading notes. Earlier writing is on <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a> and <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>.</p>{filters}
+    <p class="meta"><b>Reports</b> are experiments: a question, a setup, and what came out of it. <b>Essays</b> are analysis, opinions and reading notes. <b>Projects</b> are code. Click a tag to filter. Earlier writing is on <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a> and <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>.</p>{filters}
   </header>
   <section class="plain">
     <ol class="rows">
@@ -134,7 +153,7 @@ def build_home(d):
     home = ROOT / "index.html"
     s = home.read_text(encoding="utf-8")
     a, b = s.index(start) + len(start), s.index(end)
-    rows = "\n".join(row(d, p) for p in newest(d)[:5])
+    rows = "\n".join(row(d, p, tag_buttons=False) for p in newest(d)[:5])
     block = f"""
     <ol class="rows">
 {rows}
@@ -173,6 +192,8 @@ def build_redirects(d):
 
     n = 0
     for p in d["posts"]:
+        if not p.get("slug"):
+            continue  # project entries link out; nothing hosted here
         src = ROOT / "blog" / p["slug"]
         pages = [f.relative_to(src).as_posix() for f in src.rglob("*.html")]
         for old in p.get("moved_from", []):
@@ -208,9 +229,9 @@ def new_post(slug, title, kind):
     out = ROOT / "blog" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=False)
     out.write_text(shell(f"{title} · Hao Chen", title, "Blog", POST_TEMPLATE.format(date=date, title=e(title))), encoding="utf-8")
-    d["posts"].insert(0, {"slug": slug, "date": date, "type": kind, "title": title, "desc": ""})
+    d["posts"].insert(0, {"slug": slug, "date": date, "type": kind, "title": title, "desc": "", "tags": []})
     save(d)
-    print(f"created {out.relative_to(ROOT)}; fill in desc (and topic) in content/writing.json, then run build")
+    print(f"created {out.relative_to(ROOT)}; fill in desc (and tags, links) in content/writing.json, then run build")
 
 
 def main():

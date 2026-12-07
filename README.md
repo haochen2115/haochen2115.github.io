@@ -4,16 +4,19 @@ Personal homepage and blog, served at https://haochen2115.github.io/.
 
 | Path | What |
 |---|---|
-| `index.html` | Homepage. The "Recent Writing" list is generated. |
+| `index.html` | Homepage. The "Recent" list is generated. |
 | `blog/<slug>/` | Every post, each a self-contained page (reports often have `en/` and `zh/`). |
 | `blog/index.html` | The Blog tab. Generated. |
-| `content/writing.json` | The list of posts: title, date, type (`report` or `essay`), topic, description, old addresses. |
+| `content/writing.json` | Every entry on the Blog tab: title, date, type (`report`, `essay` or `project`), tags, links, old addresses. |
 | `tools/build.py` | Regenerates the Blog tab, the homepage list, and redirect pages. |
 | `assets/site.css` | Shared style for the homepage and the Blog tab. |
 
-Posts come in two types, shown as tags with a filter on the Blog tab:
+Entries come in three types, shown as labels with a filter on the Blog tab:
 **Report** (an experiment: a question, a setup, and what came out of it) and
-**Essay** (analysis, opinions, reading notes). Types are defined in `writing.json`.
+**Essay** (analysis, opinions, reading notes), plus **Project** entries for code repos, which link
+out to GitHub (`href`) instead of being hosted here. Tags (topics or project names) are clickable filters.
+Types are defined in `writing.json`. There is no separate Projects section: a repo shows up in the feed,
+either as a Project entry or as a `Code` link on the post that introduced it (`links`).
 
 Every other top-level folder (`aging-arm/`, `reports/`, `rsi/`, `rsi-notes/`, ...) holds generated
 redirect pages that keep old links working. Do not edit them by hand.

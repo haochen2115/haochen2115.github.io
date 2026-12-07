@@ -9,23 +9,17 @@
       "id": "essay",
       "name": "Essay",
       "plural": "Essays"
-    }
-  ],
-  "topics": [
-    {
-      "id": "rsi",
-      "name": "RSI"
     },
     {
-      "id": "embodied-ai",
-      "name": "Embodied AI"
+      "id": "project",
+      "name": "Project",
+      "plural": "Projects"
     }
   ],
   "posts": [
     {
       "slug": "gameplay-rsi",
       "date": "2026-11-16",
-      "topic": "rsi",
       "title": "GamePlayRSI",
       "desc": "Measuring the self-improvement of models with games.",
       "zh": "zh.html",
@@ -35,12 +29,14 @@
         "/rsi-notes/GamePlayRSI/",
         "/reports/gameplay-rsi/"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "RSI"
+      ]
     },
     {
       "slug": "minimal-rsi",
       "date": "2026-11-03",
-      "topic": "rsi",
       "title": "Minimal-RSI",
       "desc": "Does practicing on a smaller model make a model better at improving itself?",
       "zh": "zh/",
@@ -50,12 +46,14 @@
         "/rsi-notes/minimal-rsi/",
         "/reports/minimal-rsi/"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "RSI"
+      ]
     },
     {
       "slug": "nobody-told-it",
       "date": "2026-10-30",
-      "topic": "embodied-ai",
       "title": "Nobody Had to Tell It",
       "desc": "Can a home robot go from doing what it is asked to holding a household duty?",
       "zh": "zh/",
@@ -65,12 +63,14 @@
         "/embodied-notes/nobody-told-it/",
         "/reports/nobody-told-it/"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "Embodied AI"
+      ]
     },
     {
       "slug": "settling-in",
       "date": "2026-10-21",
-      "topic": "embodied-ai",
       "title": "Settling In",
       "desc": "Does a home robot get better the longer it lives in a home?",
       "zh": "zh/",
@@ -80,12 +80,14 @@
         "/embodied-notes/settling-in/",
         "/reports/settling-in/"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "Embodied AI"
+      ]
     },
     {
       "slug": "nthgame",
       "date": "2026-10-12",
-      "topic": "rsi",
       "title": "NthGame: How far are we from a lifelong game agent?",
       "desc": "A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer.",
       "zh": "zh.html",
@@ -98,12 +100,14 @@
       "keep_files": [
         "figs/social_card.png"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "RSI"
+      ]
     },
     {
       "slug": "aging-arm",
       "date": "2026-10-12",
-      "topic": "embodied-ai",
       "title": "The Aging Arm",
       "desc": "Can a language-model agent notice its robot body wearing out, and cope?",
       "zh": "zh/",
@@ -113,7 +117,130 @@
         "/embodied-notes/aging-arm/",
         "/reports/aging-arm/"
       ],
-      "type": "report"
+      "type": "report",
+      "tags": [
+        "Embodied AI"
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/evo-observer",
+      "date": "2026-07-27",
+      "type": "project",
+      "title": "Evo-Observer",
+      "desc": "Co-evolving the feedback loop of an agent harness.",
+      "tags": [
+        "RSI"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/evo-observer"
+        },
+        {
+          "label": "Paper draft",
+          "href": "https://github.com/haochen2115/evo-observer/blob/main/paper/evoobserver-draft.pdf"
+        }
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/clawbuddy",
+      "date": "2026-03-17",
+      "type": "project",
+      "title": "ClawBuddy",
+      "desc": "A cost-optimization plugin for OpenClaw.",
+      "tags": [
+        "Agent"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/clawbuddy"
+        }
+      ]
+    },
+    {
+      "href": "https://haochen2115.github.io/GameMemo/",
+      "date": "2025-11-05",
+      "type": "project",
+      "title": "GameMemo",
+      "desc": "Remember at the right game: event-triggered memory for game companions.",
+      "tags": [
+        "Agent"
+      ],
+      "links": [
+        {
+          "label": "Page",
+          "href": "https://haochen2115.github.io/GameMemo/"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/GameMemo"
+        }
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/AgenticRL",
+      "date": "2025-02-13",
+      "type": "project",
+      "title": "AgenticRL",
+      "desc": "A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement.",
+      "tags": [
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/AgenticRL"
+        }
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/GPRM-APPO",
+      "date": "2025-01-21",
+      "type": "project",
+      "title": "GPRM-APPO",
+      "desc": "An action-level PPO training framework using both Generative-CoT PRM and Dense PRM.",
+      "tags": [
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/GPRM-APPO"
+        }
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/GuidedDPO",
+      "date": "2024-06-19",
+      "type": "project",
+      "title": "GuidedDPO",
+      "desc": "Incorporating hints to guide LLM training for mathematical problem solving.",
+      "tags": [
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/GuidedDPO"
+        }
+      ]
+    },
+    {
+      "href": "https://github.com/haochen2115/AutoLLM",
+      "date": "2024-05-25",
+      "type": "project",
+      "title": "AutoLLM",
+      "desc": "Dynamic parameter merging and training method optimization for large language models.",
+      "tags": [
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/haochen2115/AutoLLM"
+        }
+      ]
     }
   ],
   "moved_indexes": {

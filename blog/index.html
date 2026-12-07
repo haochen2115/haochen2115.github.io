@@ -15,42 +15,98 @@
   <nav class="site-nav"><a class="brand" href="/">Hao Chen</a><div class="tabs"><a href="/">Home</a><a href="/blog/" aria-current="page">Blog</a></div></nav>
   <header class="page-head">
     <h1>Blog</h1>
-    <p class="meta"><b>Reports</b> are experiments: a question, a setup, and what came out of it. <b>Essays</b> are analysis, opinions and reading notes. Earlier writing is on <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a> and <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>.</p>
+    <p class="meta"><b>Reports</b> are experiments: a question, a setup, and what came out of it. <b>Essays</b> are analysis, opinions and reading notes. <b>Projects</b> are code. Click a tag to filter. Earlier writing is on <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a> and <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>.</p>
+    <div class="filters"><button type="button" data-type="all" aria-pressed="true">All <span>13</span></button><button type="button" data-type="report" aria-pressed="false">Reports <span>6</span></button><button type="button" data-type="project" aria-pressed="false">Projects <span>7</span></button><button type="button" class="active-tag" hidden title="Clear tag filter"><span></span> ×</button></div>
   </header>
   <section class="plain">
     <ol class="rows">
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="RSI">
         <span class="row-date">2026-11-16</span>
-        <div><a class="row-title" href="/blog/gameplay-rsi/">GamePlayRSI</a><span class="kind">Report</span><span class="topic-tag">RSI</span>
-          <p>Measuring the self-improvement of models with games. <a class="zh" href="/blog/gameplay-rsi/zh.html">中文</a></p></div>
+        <div><a class="row-title" href="/blog/gameplay-rsi/">GamePlayRSI</a><span class="kind">Report</span><button type="button" class="tag" data-tag="RSI">RSI</button>
+          <p>Measuring the self-improvement of models with games. <a class="extra" href="/blog/gameplay-rsi/zh.html">中文</a></p></div>
       </li>
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="RSI">
         <span class="row-date">2026-11-03</span>
-        <div><a class="row-title" href="/blog/minimal-rsi/">Minimal-RSI</a><span class="kind">Report</span><span class="topic-tag">RSI</span>
-          <p>Does practicing on a smaller model make a model better at improving itself? <a class="zh" href="/blog/minimal-rsi/zh/">中文</a></p></div>
+        <div><a class="row-title" href="/blog/minimal-rsi/">Minimal-RSI</a><span class="kind">Report</span><button type="button" class="tag" data-tag="RSI">RSI</button>
+          <p>Does practicing on a smaller model make a model better at improving itself? <a class="extra" href="/blog/minimal-rsi/zh/">中文</a></p></div>
       </li>
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="Embodied AI">
         <span class="row-date">2026-10-30</span>
-        <div><a class="row-title" href="/blog/nobody-told-it/">Nobody Had to Tell It</a><span class="kind">Report</span><span class="topic-tag">Embodied AI</span>
-          <p>Can a home robot go from doing what it is asked to holding a household duty? <a class="zh" href="/blog/nobody-told-it/zh/">中文</a></p></div>
+        <div><a class="row-title" href="/blog/nobody-told-it/">Nobody Had to Tell It</a><span class="kind">Report</span><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button>
+          <p>Can a home robot go from doing what it is asked to holding a household duty? <a class="extra" href="/blog/nobody-told-it/zh/">中文</a></p></div>
       </li>
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="Embodied AI">
         <span class="row-date">2026-10-21</span>
-        <div><a class="row-title" href="/blog/settling-in/">Settling In</a><span class="kind">Report</span><span class="topic-tag">Embodied AI</span>
-          <p>Does a home robot get better the longer it lives in a home? <a class="zh" href="/blog/settling-in/zh/">中文</a></p></div>
+        <div><a class="row-title" href="/blog/settling-in/">Settling In</a><span class="kind">Report</span><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button>
+          <p>Does a home robot get better the longer it lives in a home? <a class="extra" href="/blog/settling-in/zh/">中文</a></p></div>
       </li>
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="RSI">
         <span class="row-date">2026-10-12</span>
-        <div><a class="row-title" href="/blog/nthgame/">NthGame: How far are we from a lifelong game agent?</a><span class="kind">Report</span><span class="topic-tag">RSI</span>
-          <p>A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer. <a class="zh" href="/blog/nthgame/zh.html">中文</a></p></div>
+        <div><a class="row-title" href="/blog/nthgame/">NthGame: How far are we from a lifelong game agent?</a><span class="kind">Report</span><button type="button" class="tag" data-tag="RSI">RSI</button>
+          <p>A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer. <a class="extra" href="/blog/nthgame/zh.html">中文</a></p></div>
       </li>
-      <li class="row" data-type="report">
+      <li class="row" data-type="report" data-tags="Embodied AI">
         <span class="row-date">2026-10-12</span>
-        <div><a class="row-title" href="/blog/aging-arm/">The Aging Arm</a><span class="kind">Report</span><span class="topic-tag">Embodied AI</span>
-          <p>Can a language-model agent notice its robot body wearing out, and cope? <a class="zh" href="/blog/aging-arm/zh/">中文</a></p></div>
+        <div><a class="row-title" href="/blog/aging-arm/">The Aging Arm</a><span class="kind">Report</span><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button>
+          <p>Can a language-model agent notice its robot body wearing out, and cope? <a class="extra" href="/blog/aging-arm/zh/">中文</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="RSI">
+        <span class="row-date">2026-07-27</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/evo-observer">Evo-Observer</a><span class="kind">Project</span><button type="button" class="tag" data-tag="RSI">RSI</button>
+          <p>Co-evolving the feedback loop of an agent harness. <a class="extra" href="https://github.com/haochen2115/evo-observer">Code</a> <a class="extra" href="https://github.com/haochen2115/evo-observer/blob/main/paper/evoobserver-draft.pdf">Paper draft</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="Agent">
+        <span class="row-date">2026-03-17</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/clawbuddy">ClawBuddy</a><span class="kind">Project</span><button type="button" class="tag" data-tag="Agent">Agent</button>
+          <p>A cost-optimization plugin for OpenClaw. <a class="extra" href="https://github.com/haochen2115/clawbuddy">Code</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="Agent">
+        <span class="row-date">2025-11-05</span>
+        <div><a class="row-title" href="https://haochen2115.github.io/GameMemo/">GameMemo</a><span class="kind">Project</span><button type="button" class="tag" data-tag="Agent">Agent</button>
+          <p>Remember at the right game: event-triggered memory for game companions. <a class="extra" href="https://haochen2115.github.io/GameMemo/">Page</a> <a class="extra" href="https://github.com/haochen2115/GameMemo">Code</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="LLM">
+        <span class="row-date">2025-02-13</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/AgenticRL">AgenticRL</a><span class="kind">Project</span><button type="button" class="tag" data-tag="LLM">LLM</button>
+          <p>A reinforcement learning framework for open-ended task mastery through dynamic tool usage and iterative self-improvement. <a class="extra" href="https://github.com/haochen2115/AgenticRL">Code</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="LLM">
+        <span class="row-date">2025-01-21</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/GPRM-APPO">GPRM-APPO</a><span class="kind">Project</span><button type="button" class="tag" data-tag="LLM">LLM</button>
+          <p>An action-level PPO training framework using both Generative-CoT PRM and Dense PRM. <a class="extra" href="https://github.com/haochen2115/GPRM-APPO">Code</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="LLM">
+        <span class="row-date">2024-06-19</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/GuidedDPO">GuidedDPO</a><span class="kind">Project</span><button type="button" class="tag" data-tag="LLM">LLM</button>
+          <p>Incorporating hints to guide LLM training for mathematical problem solving. <a class="extra" href="https://github.com/haochen2115/GuidedDPO">Code</a></p></div>
+      </li>
+      <li class="row" data-type="project" data-tags="LLM">
+        <span class="row-date">2024-05-25</span>
+        <div><a class="row-title" href="https://github.com/haochen2115/AutoLLM">AutoLLM</a><span class="kind">Project</span><button type="button" class="tag" data-tag="LLM">LLM</button>
+          <p>Dynamic parameter merging and training method optimization for large language models. <a class="extra" href="https://github.com/haochen2115/AutoLLM">Code</a></p></div>
       </li>
     </ol>
   </section>
 </div>
+<script>
+(function () {
+  var type = 'all', tag = '';
+  var typeButtons = document.querySelectorAll('.filters [data-type]');
+  var tagChip = document.querySelector('.filters .active-tag');
+  function apply() {
+    typeButtons.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.type === type); });
+    tagChip.hidden = !tag;
+    tagChip.querySelector('span').textContent = tag;
+    document.querySelectorAll('.rows .row').forEach(function (r) {
+      r.hidden = (type !== 'all' && r.dataset.type !== type) || (tag && r.dataset.tags.split('|').indexOf(tag) < 0);
+    });
+  }
+  typeButtons.forEach(function (b) { b.addEventListener('click', function () { type = b.dataset.type; apply(); }); });
+  document.querySelectorAll('.rows .tag').forEach(function (b) {
+    b.addEventListener('click', function () { tag = tag === b.dataset.tag ? '' : b.dataset.tag; apply(); });
+  });
+  tagChip.addEventListener('click', function () { tag = ''; apply(); });
+})();
+</script>
 </body>
 </html>

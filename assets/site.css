@@ -168,7 +168,12 @@ section.plain { display: block; }
 .filters button span { color: var(--faint); margin-left: 3px; }
 .filters button:hover { border-color: var(--accent); color: var(--text); }
 .filters button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.topic-tag { font-size: 12.5px; color: var(--faint); margin-left: 8px; }
-.row .zh { font-size: 13px; font-weight: 500; margin-left: 4px; white-space: nowrap; }
+.tag { font: 400 12.5px/1.4 var(--sans); color: var(--faint); background: none; border: 0; padding: 0; margin-left: 8px; cursor: pointer; }
+.tag:hover { color: var(--accent); }
+span.tag { cursor: default; }
+span.tag:hover { color: var(--faint); }
+.filters [hidden] { display: none; }
+.row .extra { font-size: 13px; font-weight: 500; margin-left: 4px; white-space: nowrap; }
 .rows .row[hidden] { display: none; }
 .meta b { font-weight: 600; color: var(--text); }
+.filters .active-tag { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
