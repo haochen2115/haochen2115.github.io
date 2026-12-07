@@ -1,0 +1,70 @@
+{
+  "topics": [
+    { "id": "rsi", "name": "RSI" },
+    { "id": "embodied-ai", "name": "Embodied AI" }
+  ],
+  "reports": [
+    {
+      "slug": "gameplay-rsi",
+      "date": "2026-11-16",
+      "topic": "rsi",
+      "title": "GamePlayRSI",
+      "desc": "Measuring the self-improvement of models with games.",
+      "zh": "zh.html",
+      "moved_from": ["/GamePlayRSI/", "/rsi/GamePlayRSI/", "/rsi-notes/GamePlayRSI/"]
+    },
+    {
+      "slug": "minimal-rsi",
+      "date": "2026-11-03",
+      "topic": "rsi",
+      "title": "Minimal-RSI",
+      "desc": "Does practicing on a smaller model make a model better at improving itself?",
+      "zh": "zh/",
+      "moved_from": ["/minimal-rsi/", "/rsi/minimal-rsi/", "/rsi-notes/minimal-rsi/"]
+    },
+    {
+      "slug": "nobody-told-it",
+      "date": "2026-10-30",
+      "topic": "embodied-ai",
+      "title": "Nobody Had to Tell It",
+      "desc": "Can a home robot go from doing what it is asked to holding a household duty?",
+      "zh": "zh/",
+      "moved_from": ["/nobody-told-it/", "/embodied-ai/nobody-told-it/", "/embodied-notes/nobody-told-it/"]
+    },
+    {
+      "slug": "settling-in",
+      "date": "2026-10-21",
+      "topic": "embodied-ai",
+      "title": "Settling In",
+      "desc": "Does a home robot get better the longer it lives in a home?",
+      "zh": "zh/",
+      "moved_from": ["/settling-in/", "/embodied-ai/settling-in/", "/embodied-notes/settling-in/"]
+    },
+    {
+      "slug": "nthgame",
+      "date": "2026-10-12",
+      "topic": "rsi",
+      "title": "NthGame: How far are we from a lifelong game agent?",
+      "desc": "A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer.",
+      "zh": "zh.html",
+      "moved_from": ["/nthgame-report/", "/rsi/nthgame-report/", "/rsi-notes/nthgame-report/"],
+      "keep_files": ["figs/social_card.png"]
+    },
+    {
+      "slug": "aging-arm",
+      "date": "2026-10-12",
+      "topic": "embodied-ai",
+      "title": "The Aging Arm",
+      "desc": "Can a language-model agent notice its robot body wearing out, and cope?",
+      "zh": "zh/",
+      "moved_from": ["/aging-arm/", "/embodied-ai/aging-arm/", "/embodied-notes/aging-arm/"]
+    }
+  ],
+  "posts": [],
+  "moved_indexes": {
+    "/rsi/": "/reports/#rsi",
+    "/rsi-notes/": "/reports/#rsi",
+    "/embodied-ai/": "/reports/#embodied-ai",
+    "/embodied-notes/": "/reports/#embodied-ai"
+  }
+}

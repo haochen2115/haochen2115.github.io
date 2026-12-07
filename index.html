@@ -8,147 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fbfaf7;
-    --card: #ffffff;
-    --text: #1d1d1b;
-    --muted: #64625c;
-    --faint: #9a978f;
-    --rule: #e7e4dd;
-    --accent: #2c4a78;
-    --accent-soft: rgba(44, 74, 120, 0.08);
-    --serif: "Newsreader", "Source Serif 4", Georgia, "Songti SC", serif;
-    --sans: "IBM Plex Sans", -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413;
-      --card: #1b1b19;
-      --text: #e8e6e0;
-      --muted: #a3a097;
-      --faint: #74716a;
-      --rule: #2b2a27;
-      --accent: #9fb6db;
-      --accent-soft: rgba(159, 182, 219, 0.10);
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 400 15.5px/1.65 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  ul { margin: 0; padding-left: 1.1em; }
-  li { margin: 0.15em 0; }
-  li::marker { color: var(--faint); }
-
-  .page { max-width: 880px; margin: 0 auto; padding: 72px 24px 96px; }
-
-  /* Header */
-  header { margin-bottom: 56px; }
-  h1 {
-    font: 500 44px/1.1 var(--serif);
-    letter-spacing: -0.01em;
-    margin: 0 0 10px;
-  }
-  .meta { color: var(--muted); margin: 0 0 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; }
-
-  /* Sections: label in the left gutter, content on the right */
-  section {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 0 32px;
-    padding: 28px 0;
-    border-top: 1px solid var(--rule);
-  }
-  h2 {
-    font: 600 11.5px/1.9 var(--sans);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0;
-  }
-  .inline-list { margin: 0; display: flex; flex-wrap: wrap; }
-  .inline-list span { white-space: nowrap; }
-  .inline-list span:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 0.55em; }
-
-  /* CV entries */
-  .entry + .entry { margin-top: 22px; }
-  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .org { font: 600 18px/1.35 var(--serif); }
-  .date { color: var(--faint); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .role { color: var(--muted); margin: 1px 0 6px; }
-  .entry ul ul { margin-top: 0.1em; }
-
-  /* Projects */
-  .topic + .topic { margin-top: 26px; }
-  .topic-name {
-    font: italic 400 17px/1.4 var(--serif);
-    color: var(--muted);
-    margin: 0 0 10px;
-  }
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 14px 16px 12px;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover { border-color: var(--accent); }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .card h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
-  .card h3 a { color: var(--text); }
-  .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
-  .card h3 a:hover { text-decoration: none; }
-  .card .year { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-  .card p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 6px 0 10px; flex: 1; }
-  .card-links { display: flex; gap: 14px; font-size: 13px; font-weight: 500; }
-  .card-links a { position: relative; z-index: 1; }
-
-  /* Publications */
-  .pubs { list-style: none; padding: 0; margin: 0; }
-  .pubs li { margin: 0; }
-  .pubs li + li { margin-top: 18px; }
-  .venue-tag {
-    font-style: normal;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 4px;
-    padding: 1px 7px;
-    margin-right: 8px;
-    white-space: nowrap;
-  }
-  .pub-title { font: 500 17px/1.4 var(--serif); display: block; }
-  .pub-title a { color: var(--text); }
-  .authors, .venue { color: var(--muted); font-size: 14px; }
-  .authors b { color: var(--text); font-weight: 600; }
-  .venue em { font-style: italic; }
-
-  @media (max-width: 720px) {
-    .page { padding: 48px 16px 72px; }
-    h1 { font-size: 36px; }
-    header { margin-bottom: 36px; }
-    section { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
-    .cards { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <div class="page">
+  <nav class="site-nav"><a class="brand" href="/">Hao Chen</a><div class="tabs"><a href="/" aria-current="page">Home</a><a href="/reports/">Reports</a><a href="/blog/">Blog</a></div></nav>
 
   <header>
     <h1>Hao Chen</h1>
@@ -177,6 +41,40 @@
     <p class="inline-list">
       <span>Artificial Intelligence</span><span>Machine Learning</span><span>Large Language Model</span><span>Embodied AI</span><span>RSI (Recursive Self-Improvement)</span><span>AGI, ASI</span>
     </p>
+  </section>
+
+  <section>
+    <h2>Recent Writing</h2>
+    <div><!-- build:recent -->
+    <ol class="rows">
+      <li class="row">
+        <span class="row-date">2026-11-16</span>
+        <div><a class="row-title" href="/reports/gameplay-rsi/">GamePlayRSI</a><span class="kind">Report</span>
+          <p>Measuring the self-improvement of models with games.</p></div>
+      </li>
+      <li class="row">
+        <span class="row-date">2026-11-03</span>
+        <div><a class="row-title" href="/reports/minimal-rsi/">Minimal-RSI</a><span class="kind">Report</span>
+          <p>Does practicing on a smaller model make a model better at improving itself?</p></div>
+      </li>
+      <li class="row">
+        <span class="row-date">2026-10-30</span>
+        <div><a class="row-title" href="/reports/nobody-told-it/">Nobody Had to Tell It</a><span class="kind">Report</span>
+          <p>Can a home robot go from doing what it is asked to holding a household duty?</p></div>
+      </li>
+      <li class="row">
+        <span class="row-date">2026-10-21</span>
+        <div><a class="row-title" href="/reports/settling-in/">Settling In</a><span class="kind">Report</span>
+          <p>Does a home robot get better the longer it lives in a home?</p></div>
+      </li>
+      <li class="row">
+        <span class="row-date">2026-10-12</span>
+        <div><a class="row-title" href="/reports/nthgame/">NthGame: How far are we from a lifelong game agent?</a><span class="kind">Report</span>
+          <p>A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer.</p></div>
+      </li>
+    </ol>
+    <p class="more"><a href="/reports/">All reports →</a><a href="/blog/">Blog →</a></p>
+    <!-- /build:recent --></div>
   </section>
 
   <section>
@@ -291,42 +189,6 @@
             <p>Co-evolving the feedback loop of an agent harness.</p>
             <div class="card-links"><a href="https://github.com/haochen2115/evo-observer">Code</a><a href="https://github.com/haochen2115/evo-observer/blob/main/paper/evoobserver-draft.pdf">Paper draft</a></div>
           </article>
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/rsi-notes/nthgame-report/">NthGame</a></h3><span class="year">2026</span></div>
-            <p>How far are we from a lifelong game agent? A technical report.</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/rsi-notes/nthgame-report/">Report</a><a href="https://haochen2115.github.io/rsi-notes/nthgame-report/zh.html">中文</a></div>
-          </article>
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/rsi-notes/minimal-rsi/">Minimal-RSI</a></h3><span class="year">2026</span></div>
-            <p>Does practicing on a smaller model make a model better at improving itself?</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/rsi-notes/minimal-rsi/">Report</a><a href="https://haochen2115.github.io/rsi-notes/minimal-rsi/zh/">中文</a></div>
-          </article>
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/rsi-notes/GamePlayRSI/">GamePlayRSI</a></h3><span class="year">2026</span></div>
-            <p>Measuring the self-improvement of models with games.</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/rsi-notes/GamePlayRSI/">Report</a><a href="https://haochen2115.github.io/rsi-notes/GamePlayRSI/zh.html">中文</a></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="topic">
-        <h3 class="topic-name">Embodied AI</h3>
-        <div class="cards">
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/embodied-notes/aging-arm/">The Aging Arm</a></h3><span class="year">2026</span></div>
-            <p>Can a language-model agent notice its robot body wearing out, and cope?</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/embodied-notes/aging-arm/">Report</a><a href="https://haochen2115.github.io/embodied-notes/aging-arm/zh/">中文</a></div>
-          </article>
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/embodied-notes/settling-in/">Settling In</a></h3><span class="year">2026</span></div>
-            <p>Does a home robot get better the longer it lives in a home?</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/embodied-notes/settling-in/">Report</a><a href="https://haochen2115.github.io/embodied-notes/settling-in/zh/">中文</a></div>
-          </article>
-          <article class="card">
-            <div class="card-head"><h3><a href="https://haochen2115.github.io/embodied-notes/nobody-told-it/">Nobody Had to Tell It</a></h3><span class="year">2026</span></div>
-            <p>Can a home robot that does what it is asked take charge of a household job by itself?</p>
-            <div class="card-links"><a href="https://haochen2115.github.io/embodied-notes/nobody-told-it/">Report</a><a href="https://haochen2115.github.io/embodied-notes/nobody-told-it/zh/">中文</a></div>
-          </article>
         </div>
       </div>
     </div>
@@ -378,13 +240,6 @@
         </div>
       </li>
     </ol>
-  </section>
-
-  <section>
-    <h2>Blogs</h2>
-    <p class="inline-list">
-      <span><a href="https://www.zhihu.com/column/c_1768575645033091072">Road To AGI @zhihu</a></span><span><a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">banana @xiaohongshu</a></span>
-    </p>
   </section>
 
   <section>

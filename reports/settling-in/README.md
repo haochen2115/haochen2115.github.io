@@ -2,7 +2,7 @@
 
 **Does a home robot get better the longer it lives in a home?**
 
-**Read the report:** https://haochen2115.github.io/embodied-notes/settling-in/ ([English](https://haochen2115.github.io/embodied-notes/settling-in/en/) · [中文](https://haochen2115.github.io/embodied-notes/settling-in/zh/))
+**Read the report:** https://haochen2115.github.io/reports/settling-in/ ([English](https://haochen2115.github.io/reports/settling-in/en/) · [中文](https://haochen2115.github.io/reports/settling-in/zh/))
 
 ![A whole house from above, a single-arm home robot at a table, and what its cameras and detector see](assets/figs/en/scene.png)
 
@@ -21,7 +21,7 @@ This repository hosts the report only; the experiment code is not released.
 
 **家用机器人能不能在一个家里住得越久、做得越好？**
 
-**阅读报告：** https://haochen2115.github.io/embodied-notes/settling-in/zh/
+**阅读报告：** https://haochen2115.github.io/reports/settling-in/zh/
 
 一个由大模型（Claude Opus 5.5）驱动的家用机器人在仿真的家里住了 30 天，每天做 4 件家务，不训练任何参数，只靠自己写下的笔记和代码。中途家人悄悄重新收纳、它的关节打滑，最后整家搬走。一个每天清空记忆的"自己"做完全相同的家务作为对照。4 个家里，有记忆的机器人 30 天完成 81% 的家务，对照只有 28%；搬进新房子的头 3 天就有 85%，同一套房子里从零开始的只有 39%。
 
