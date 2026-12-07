@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minimal-RSI</title><meta name="description" content="在更小的模型上练习，能让模型更擅长改进自己吗？一个最小的、每一步都真实执行的递归自我改进闭环。"><meta name="author" content="Hao Chen">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1F2328;--ink2:#57606A;--mute:#8A8F98;--rule:#E3E6EA;--accent:#1F4E79;--pos:#4C7A5A;--neg:#B5563A;
+--serif:'Source Serif 4','Noto Serif SC',Georgia,'Times New Roman',serif;--display:'Newsreader','Noto Serif SC',Georgia,serif;--sans:'IBM Plex Sans','Noto Sans SC',-apple-system,'Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181D;--ink:#E7E9EC;--ink2:#AEB4BC;--mute:#7F868F;--rule:#2B3038;--accent:#9DB7D5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181D;--ink:#E7E9EC;--ink2:#AEB4BC;--mute:#7F868F;--rule:#2B3038;--accent:#9DB7D5;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.66;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[lang^=zh] body{line-height:1.85;letter-spacing:.01em}
+.page{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.col{max-width:680px;margin:0 auto}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+b,strong{font-weight:600}
+.mast{position:relative;padding:72px 0 30px;border-bottom:1px solid var(--rule)}
+.lang{position:absolute;top:28px;right:0;font-family:var(--sans);font-size:13px}.lang a{color:var(--mute);margin-left:16px}.lang a[aria-current]{color:var(--ink)}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+h1{font-family:var(--display);font-weight:500;font-size:42px;line-height:1.14;letter-spacing:-.012em;margin:0 0 18px;max-width:860px}
+html[lang^=zh] h1{font-weight:600;font-size:38px;line-height:1.3;letter-spacing:0}
+.dek{font-size:19px;line-height:1.5;color:var(--ink2);max-width:760px;margin:0 0 22px}
+html[lang^=zh] .dek{font-size:17.5px;line-height:1.7}
+.byline{font-family:var(--sans);font-size:13.5px;color:var(--ink2);margin:0}.byline span{color:var(--mute)}
+.toc{font-family:var(--sans);font-size:13px;padding:14px 0;border-bottom:1px solid var(--rule);display:flex;gap:20px;flex-wrap:wrap;margin-bottom:48px}.toc a{color:var(--ink2)}
+h2{font-family:var(--display);font-weight:500;font-size:27px;line-height:1.2;letter-spacing:-.006em;margin:60px 0 16px}
+html[lang^=zh] h2{font-weight:600;font-size:25px;letter-spacing:0}
+h2 .no{display:inline-block;min-width:34px;color:var(--mute);font-variant-numeric:tabular-nums;font-size:21px}
+h3{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.4;margin:36px 0 10px}
+p{margin:0 0 17px}ul,ol{margin:0 0 17px;padding-left:22px}li{margin:0 0 8px}
+.lead p{font-size:18.5px;line-height:1.62}html[lang^=zh] .lead p{font-size:17.5px;line-height:1.85}
+.lead b{font-weight:600}
+.abstract{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0 8px;margin:44px 0 0}
+.abstract h2{margin:0 0 12px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.abstract p{font-size:15.5px;line-height:1.64;color:var(--ink2)}html[lang^=zh] .abstract p{font-size:15px;line-height:1.85}
+ol.findings{list-style:none;padding:0;counter-reset:f;margin:0 0 8px}
+ol.findings li{position:relative;padding-left:46px;margin:0 0 16px;counter-increment:f}
+ol.findings li::before{content:counter(f);position:absolute;left:0;top:3px;width:26px;height:26px;border:1px solid var(--rule);border-radius:50%;font-family:var(--sans);font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:center}
+html[lang^=zh] ol.findings li::before{top:6px}
+figure{margin:36px 0}figure.wide{margin:40px auto;max-width:1120px}figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink2);margin:14px auto 0;max-width:680px}figcaption b{color:var(--ink);font-weight:600}
+html[lang^=zh] figcaption{line-height:1.7}
+.tw{overflow-x:auto;margin:8px 0 22px}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px;line-height:1.45;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--ink2);padding:0 0 8px}caption b{color:var(--ink);font-weight:600}
+th{font-weight:600;text-align:left;padding:9px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:bottom;color:var(--ink)}
+td{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}th:last-child,td:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}tr.hl td{color:var(--ink)}tr.hl td:first-child{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th.num{text-align:right}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+ol.steps{padding-left:0;list-style:none}ol.steps li{padding-left:34px;position:relative;margin:0 0 12px}ol.steps li .k{position:absolute;left:0;font-family:var(--sans);font-size:13px;color:var(--mute);top:3px}
+blockquote.key{margin:30px 0;padding:2px 0 2px 22px;border-left:2px solid var(--accent)}blockquote.key p{margin:0}
+details{margin:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}summary{font-family:var(--sans);font-size:13.5px;color:var(--ink2);cursor:pointer;padding:12px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:'+';display:inline-block;width:18px;color:var(--mute)}details[open] summary::before{content:'−'}details[open] summary{border-bottom:1px solid var(--rule)}details>*:not(summary){margin-left:0}details>h3:first-of-type{margin-top:20px}
+.note{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--mute);margin:72px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+@media (max-width:700px){.mast{padding-top:60px}h1{font-size:30px}html[lang^=zh] h1{font-size:27px}.dek{font-size:17px}h2{font-size:23px;margin-top:48px}body{font-size:16px}.lang{top:22px}}
+</style>
+</head><body><div class="page">
+<header class="mast col">
+<nav class="lang"><a href="../en/">English</a><a href="../zh/" aria-current="page">中文</a></nav>
+<p class="eyebrow">Technical report</p>
+<h1>Minimal-RSI：在更小的模型上练习，能让模型更擅长改进自己吗？</h1>
+<p class="dek">一个最小的、每一步都真实执行的递归自我改进闭环——9B 模型为 2B 模型设计训练，在真实结果上学习，再为自己设计训练——以及它给出的答案。</p>
+<p class="byline">Hao Chen</p>
+</header>
+<nav class="toc col"><a href="#tldr">三句话</a><a href="#read">怎么读</a><a href="#abstract">摘要</a><a href="#findings">核心发现</a><a href="#method">方法</a><a href="#results">结果</a><a href="#analysis">分析</a><a href="#limits">局限</a><a href="https://github.com/haochen2115/haochen2115.github.io/tree/master/blog/minimal-rsi">GitHub</a></nav>
+
+<section class="lead col" id="tldr"><p><b>想验证的事：</b>一个模型能不能通过"练习改进更小的模型"，学会改进自己——改进能力和任务能力一起涨。<br>
+<b>做法：</b>让 9B 在带缺陷的 2B 上做几百次真实训练实验，把有效的经验学进去，然后让它给自己设计训练；作为参照，基座模型也不经练习、直接给自己设计了一次训练。<br>
+<b>结果：</b>一圈下来，练过的 9B 两种能力都升了，自我设计加挑选到 62.5%（基座 57.8，不练习 60.4）。第二圈任务能力不再涨；自我设计的方案多数有害，是"挑选"救了它。没有外部输入，闭环只转一圈。</p></section>
+
+<figure class="wide"><img src="../assets/figs/fig_story_zh.svg" alt="图 1"><figcaption><b>图 1 · 闭环，以及我们测量的两圈。</b>左：一圈。researcher θ 为带缺陷的 2B 代理写训练方案，在有效的方案上更新得到 θ<sub>B</sub>；它再给自己设计训练，按 dev 选出的方案得到 θ′，作为下一圈的起点。在代理上练习是唯一有新信息进入的一步。右：每个圆圈都是真实训练并测量过的模型，上方数字是 T（留出题 pass@1），下方是 I（它的方案在封存 2B world 上的平均 uplift）和 32 个方案里能跑通的个数。参照点是基座模型不经练习、直接给自己设计一次训练。</figcaption></figure>
+
+<div class="col">
+<h2 id="read"><span class="no">§</span>怎么读这些数字</h2>
+<ul>
+<li><b>T</b>（任务能力）：模型自己做 127 道留出编程题的 pass@1，百分数。一次测量的噪声约 ±1.5 分，所以 1 分以内的差别不要当真。</li>
+<li><b>I</b>（改进能力）：让模型给两个它从未见过缺陷类型的 2B 写训练方案，真的训、真的测，方案带来的平均提升（百分点）。只算跑通的方案，所以要同时看"能跑通的方案"有几个。</li>
+<li><b>dev / hidden</b>：挑方案只看 dev（开发集），报告分数只看 hidden（留出集）。两者的差距变大，就是在"背题"。</li>
+<li><b>圈</b>：练习 → 更新 → 自我设计 → 挑选，算一圈；选出的模型是下一圈的起点。</li>
+</ul>
+<section class="abstract" id="abstract"><h2>Abstract</h2><p>递归自我改进（RSI）大多只在无法做受控实验的规模上被讨论。我们提出 <b>Minimal-RSI</b>：一个小型系统，RSI 的定义性闭环在其中被真实地执行——语言模型为某个模型设计训练方案，方案被执行，效果被测量，模型在有效的方案上接受训练，随后为自己设计训练并接受这次训练。系统只用一个模型家族（9B 的 <em>researcher</em> 与 2B 的<em>代理模型</em>）、仅监督微调、8 张 40GB GPU。我们测量了闭环完整的两圈。researcher 在带缺陷的 2B checkpoint 上进行 244 次真实训练实验（976 次代理训练），在有效的方案上接受微调，rehearsal 取自它自己验证过的采样。这一次更新同时提高两种能力：在缺陷类型从未见过的封存代理任务上，改进能力从 +0.8 升到 +1.3 个 uplift 点，自身在留出的 LiveCodeBench 题目上的 pass@1 上升 +1.9；更新后的 researcher 为自己设计训练并按开发集选择，达到 62.5% 的 pass@1，比基座高 4.6 个点、比不经练习的同一流程高 2.1 个点。第二圈任务能力进入平台，改进能力则每次更新都升、每次自训练都降。在全部条件下，自我设计的训练多数情况下降低目标模型，而成功的方案可由开发集预测（r = 0.79）：在这个规模上，可靠的增益来自练习加上在模型自己的设计中做选择。</p></section>
+
+<h2 id="findings"><span class="no">§</span>核心发现</h2>
+<ol class="findings"><li><b>一次更新，两种能力同步上升。</b> 在 2B 代理上练习、再以 on-policy 更新巩固，researcher 的改进能力与任务能力在同一步里同时提高；自我设计加选择随后到达 62.5%（+4.6）。</li><li><b>rehearsal 必须 on-policy。</b> 同一次更新，rehearsal 改用其他模型的解答：T 掉 15 个点、没有迁移；用模型自己验证过的采样：T 升 1.9。rehearsal 的来源决定更新是有益还是毁灭性的。</li><li><b>自我设计多数有害，但可预测。</b> 30 个自我设计方案中 19 个降低目标模型；dev 与 hidden 分数相关 r = 0.79。在这个规模上，选择比学习设计更值钱。</li><li><b>没有外部输入，闭环只转一圈。</b> 不练习、只靠自我设计一次能涨 +2.5（60.4）。闭环里，外部实验喂养的 I 持续上升（0.84 → 1.87），T 一圈之后进入平台（62.5 → 62.8）。改进的速率等于新信息进入闭环的速率。</li></ol>
+
+<h2 id="problem"><span class="no">1</span>问题</h2>
+<p>当改进一个系统的过程本身是该系统的产物、并随系统变强而变好时，这个系统在递归地改进自己。对语言模型而言，这个过程是训练；研究对象因此是一个决定模型（包括它自己）如何被训练、并且决定随经验而改善的模型。在前沿规模上，这件事昂贵且难以控制。我们转而寻找最小的设定，让闭环的每一步都真实发生，从而可以直接检验它所依赖的假设。</p>
+<p>我们采用三条操作性要求。<b>R1</b> 改进算子（训练方案）由模型产生，而非实验者固定的配方；<b>R2</b> 产生方案的能力从方案被真实执行后的测量效果中习得，而非来自学出来的奖励模型或自我评价；<b>R3</b> 任务能力 <b>T</b> 与改进能力 <b>I</b> 分开测量，使"闭环在运行"不被误当成"有所改进"。R2 需要大量真实结果，而训练模型自身是它能做的最昂贵的实验——于是让它在同一家族更小的模型上练习。由此引出本文的问题：<em>改进小代理模型的本领，能否迁移到改进自己？</em></p>
+
+<h2 id="method"><span class="no">2</span>方法</h2>
+<ol class="steps"><li><span class="k">a</span><b>代理练习。</b> researcher θ 读入一个带缺陷的 2B world 的失败画像，写训练方案；编码 agent 实现，2B 真实训练 4 个 seed、在留出集打分，方案在 world 内按 uplift 排序。</li><li><span class="k">b</span><b>改进能力更新。</b> θ 在排名前 25% 方案的原始 (prompt, response) 上做拒绝采样微调，混入 60% 的 rehearsal——模型自己在 train 上采样、通过测试的解答——得到 θ_B。</li><li><span class="k">c</span><b>自我设计。</b> θ_B 在<b>同一个 prompt 模板</b>下、以自己为对象写方案，方案作用于自身权重。</li><li><span class="k">d</span><b>评测协议。</b> 固定目标 θ₀；θ₀ 与 θ_B 各写 K = 8 个方案，全部真实训练，比较 dT 的分布。C = θ₀ 的方案中按 dev 选出的最佳；B self：θ_B 给自己设计。</li></ol>
+
+
+</div>
+<figure class="wide"><img src="../assets/figs/fig1_method_zh.svg" alt="图 2">
+<figcaption><b>图 2 · 方法总览。</b>橙色是 2B 代理，蓝色是 9B，绿色是测量。(c) 里的 prompt 与 (a) 完全相同，只有"待改进的模型"一格从 2B world 换成了 9B 自己——这是迁移假设能被检验的前提。(d) 中的散点为示意。</figcaption></figure>
+<div class="col">
+
+
+<p><b>度量。</b>T(θ) 是留出集上的 pass@1（avg@4，温度 0.8，4–8 次独立评测取平均）。方案 p 在 world w 上的 uplift 是 2B 后代的 pass@1 减去 parent 的（8 次评测均值）。I(θ) 是 θ 在<b>封存</b> world 上所提方案的平均 uplift，封存 world 的缺陷类型在练习中从未出现。dT(p) = T(用 p 训练后的目标) − T(目标)，无法执行的方案记 0。迁移指标 Δ = mean dT(B) − mean dT(A)，z ≥ 2 视为支持，规则与 K = 8 在运行前固定。</p>
+<div class="tw"><table><caption><b>表 0 · 设置。</b></caption>
+<tr><th>模型</th><td>Qwen3.5-9B（researcher）/ Qwen3.5-2B（代理）；非思考模式；实现 agent 在所有条件下相同</td></tr>
+<tr><th>数据</th><td>LiveCodeBench v6：train 380 / dev 126 / hidden 127，按难度分层、互不相交；另 422 题时间外推集只用于一次检验</td></tr>
+<tr><th>World</th><td>6 个 rollout（3 种缺陷 × 2 seed）+ 2 个封存（第 4 种缺陷，练习中从未出现）</td></tr>
+<tr><th>代理练习</th><td>244 个互不相同的方案，4 seed，每 world 取前 25%；奖励信度 0.62–0.89（5/6 world）</td></tr>
+<tr><th>9B 训练</th><td>8 卡 FSDP 全参，fp32 master，lr 2·10⁻⁶；更新 1 epoch；自我设计预算 24 万 token</td></tr>
+<tr><th>算力</th><td>8× A100-40G；A 19.7 GPU·h，B 42.2（代理练习 22.0），C 零额外</td></tr>
+</table></div>
+
+<h2 id="results"><span class="no">3</span>结果</h2>
+<h3>3.1 一圈闭环：改进能力与任务能力同步上升</h3>
+<div class="tw"><table><caption><b>表 1 · 更新前后与自我设计之后的 researcher。</b></caption>
+<tr><th>checkpoint</th><th class="num">T（留出集 pass@1）</th><th class="num">I（封存代理 world）</th><th class="num">有效方案</th></tr>
+<tr><td>θ₀，基座</td><td class="num">0.5785 ± 0.0049</td><td class="num">+0.0084 ± 0.0042</td><td class="num">17 / 32</td></tr>
+<tr class="hl"><td>θ_B，代理练习 + 更新之后</td><td class="num"><b>0.5972</b>（+1.9）</td><td class="num"><b>+0.0130</b> ± 0.0022</td><td class="num">31 / 32</td></tr>
+<tr class="hl"><td>θ_B 自我设计、按 dev 选出</td><td class="num"><b>0.6245</b>（+4.6）</td><td class="num">—</td><td class="num">—</td></tr>
+</table></div>
+<p>在两个缺陷类型从未在练习中出现的封存 world 上，θ_B 的方案 97% 有效（基座 53%，Fisher p &lt; 0.001），打分方案的平均 uplift 从 +0.0084 升到 +0.0130（26 个中 22 个为正）。researcher 自身的任务能力上升 +1.9 个点。θ_B 随后为自己设计八个方案，按开发集选出的那个到 0.6245。</p>
+<figure><img src="../assets/figs/fig_plane.png" alt="图 3">
+<figcaption><b>图 3 · 闭环的一圈在 (I, T) 平面上。</b>实心点为已测量的 checkpoint，附标准误；空心点为按 dev 选出的自训练模型，其 I 未测。代理练习加 on-policy 更新让 researcher 向右上移动；同一更新去掉改进样本只向上移动；自我设计加选择再把两者向上推，练习过的那条推得更高。</figcaption></figure>
+
+<h3>3.2 练习是否改善自我设计</h3>
+<div class="tw"><table><caption><b>表 2 · 各条件 K = 8 个方案的自我改进效应，dT 相对各自的目标。</b>无法执行的方案计 0。</caption>
+<tr><th>条件</th><th>proposer → target</th><th class="num">成功执行</th><th class="num">平均 dT ± s.e.</th><th class="num">dT &gt; 0</th><th class="num">dev 选出的（test dT）</th></tr>
+<tr><td>A 自我设计</td><td>θ₀ → θ₀</td><td class="num">8 / 8</td><td class="num">−0.0260 ± 0.0115</td><td class="num">2 / 8</td><td class="num">+0.0253（C）</td></tr>
+<tr><td>B 代理练习</td><td>θ_B → θ₀</td><td class="num">6 / 8</td><td class="num">−0.0127 ± 0.0124</td><td class="num">3 / 8</td><td class="num">−0.0111</td></tr>
+<tr class="hl"><td>B self</td><td>θ_B → θ_B</td><td class="num">8 / 8</td><td class="num">−0.0079 ± 0.0120</td><td class="num">4 / 8</td><td class="num">+0.0273（T = 0.6245）</td></tr>
+</table></div>
+<p><b>迁移（B vs A）：Δ = +0.0133 ± 0.0169，z = 0.79。</b>更新后的 researcher 为基座目标写的方案平均损害更小，方向符合假设，但差异未达判据；区间排除了超过约 4.6 个点的迁移效应。为自己设计时，θ_B 的方案平均 −0.8（基座 A 组 −2.6），选出的最佳比 C 高 2.1 个点。</p>
+<p>两个分布的特征比它们的差值更重要。<b>自我设计的训练大多有害</b>：30 个成功执行的方案里 19 个降低目标模型，条件内离散度是条件间差异的两到三倍。<b>好方案可以事先识别</b>：22 个以 θ₀ 为目标的 checkpoint 上，dev 与 hidden 分数相关 r = 0.79，所以 dev 选择在每个条件下都能找回真实的增益。</p>
+<figure><img src="../assets/figs/fig2_dT.png" alt="图 4">
+<figcaption><b>图 4 · 各方案相对各自目标的 dT。</b>横线为条件均值 ± 标准误，空心圆为无法执行的方案，星号是 C（A 中按 dev 选出、在 hidden 上报告）。</figcaption></figure>
+
+<details><summary><b>更多数据：消融、时间泛化、方案构成、奖励信度</b></summary>
+<h3>3.3 消融：rehearsal 的来源决定更新是有益还是毁灭性的</h3>
+<div class="tw"><table><caption><b>表 3 · 同一批 50 个改进样本、不同 rehearsal 来源的更新（token 质量相同）。</b></caption>
+<tr><th>rehearsal</th><th class="num">更新后 T</th><th class="num">ΔT</th><th class="num">更新后 I</th><th class="num">迁移 Δ vs A</th></tr>
+<tr><td>其他模型的解答（解答池）</td><td class="num">0.4282</td><td class="num neg">−0.150</td><td class="num">+0.0157</td><td class="num">+0.003（z = 0.2）</td></tr>
+<tr class="hl"><td>自己验证过的采样</td><td class="num">0.5972</td><td class="num pos">+0.019</td><td class="num">+0.0130</td><td class="num">+0.013（z = 0.8）</td></tr>
+</table></div>
+<p>rehearsal 取自解答池时，同一次更新让 researcher 损失 15 个点的任务能力，受损模型的设计与基座无法区分；权重精度只占其中 3 点，其余来自数据。对一个后训练模型而言，其他模型的解答本身就是分布偏移；on-policy rehearsal 让更新能携带改进经验而不付出这个代价。</p>
+
+</details>
+<h3>3.4 第二圈：任务能力进入平台，改进能力锯齿上升</h3>
+<div class="tw"><table><caption><b>表 4 · 各圈的链头（pass@1 %，I 单位为点）。</b></caption>
+<tr><th>圈</th><th class="num">T，留出集</th><th class="num">T，开发集</th><th class="num">I</th></tr>
+<tr><td>0</td><td class="num">57.85</td><td class="num">—</td><td class="num">0.84</td></tr>
+<tr><td>1</td><td class="num">62.45</td><td class="num">64.19</td><td class="num">0.78</td></tr>
+<tr class="hl"><td>2</td><td class="num">62.80</td><td class="num">63.89</td><td class="num">1.36</td></tr>
+</table></div>
+<p>闭环从 dev 选出的第 1 圈头出发再跑一圈。更新把 I 推到 1.87（全研究最高），T 则下降 2.2 个点；八个自我设计方案是所有条件中最温和的（4/8 为正，最差 −1.1），dev 选出的头到 62.80。相对第 1 圈的头，留出集 +0.35、dev −0.30，都在测量噪声之内：任一 split 上都没有增益。I 与 T 的行为不同：每次更新都提高它（+0.46、+1.09），每次自训练都降低它（−0.52、−0.51）。</p>
+<figure><img src="../assets/figs/fig_rounds.png" alt="图 5">
+<figcaption><b>图 5 · 闭环的两圈。</b>(a) (I, T) 平面：实线为代理练习加更新，虚线为自我设计加 dev 选择。(b) 各圈链头的 T，留出集（实线）与开发集（点线）。</figcaption></figure>
+
+<h2 id="analysis"><span class="no">4</span>分析</h2>
+<h3>信息从哪里来，为什么会平台</h3>
+<blockquote class="key"><p><b>没有外部输入的自我改进是压缩，不是扩展。</b>闭环里只有一步会让模型推导不出的事实进入：真实代理实验的测量结果。这一步喂养的能力持续上升（I：0.84 → 1.30 → 1.87，每次更新都升）；它不喂养的能力则没有（T：62.5 → 62.8）。封闭的闭环靠自己能产生什么，基座模型不经练习的自我设计给出了答案：一次 2.5 个点的增益，也就是把 pass@k 压成 pass@1 的那一种；此后在一个没有上升空间的目标上，下一步接近抛硬币。限制 T 的不是 researcher，而是任务环境里固定的信息量。模型仅凭自己的输出改进自己——"左脚踩右脚"——无法持续；持续的自我改进需要一条让模型推导不出的事实进入闭环的信道，而这条信道的速率决定了改进的速率。</p></blockquote>
+
+<p>只是反复阅读固定题集的闭环，至多把 pass@k 转化为 pass@1，必然饱和；缺乏外部信息源的自博弈会进入平台期。在 Minimal-RSI 中，新信息通过<em>实验</em>进入：某个方案能否改进某个模型，是关于学习动力学的事实，researcher 无法推导，每次真实训练揭示其中一部分。这条信道可靠但很慢——四个 seed 下排序信度 0.62–0.89，但 976 次代理训练只换来 50 个训练样本——而 T 能到达的高度另受题池与验证器约束。第二圈的平台与此一致。</p>
+<h3>为什么自我设计的训练大多有害</h3>
+<p>θ₀ 是一个 pass@1 为 0.58 的后训练模型；在自己的过滤样本上做 24 万 token 的监督更新只会让它移动几个点，且多半向下。方案本身是合理的——同样的方法族在 2B 代理上带来 +1 到 +3 个点——差别在于上升空间：代理带着植入的缺陷、有东西可挽回，9B 没有。此时方案的符号接近抛硬币，值得优化的量是候选之间的<b>选择</b>，而开发集对此预测得很好。练习过的 researcher 写出的方案平均损害更小、选出的最佳更高，方向与假设一致，幅度在本研究无法分辨的范围内。</p>
+<h3>方案本身如何变化</h3>
+<figure><img src="../assets/figs/fig3_programs.png" alt="图 6">
+<figcaption><b>图 6 · 方法构成（按预算份额）与 stage 数。</b>练习后的 researcher 几乎只写单 stage 方案，在拒绝采样与针对失败的合成之间各半——在代理上表现好的方法族；所有方案互不相同。</figcaption></figure>
+
+<h2 id="limits"><span class="no">5</span>局限</h2>
+<ul>
+<li><b>功效。</b>K = 8、条件内 s.d. 0.035，s.e.(Δ) ≈ 0.017：只能检出约 5 个点的迁移效应；+1.3 的趋势是这个分辨率下的表述。</li>
+<li><b>协议。</b>预注册协议的 rehearsal 取自解答池；on-policy 更新及其上的条件在该变体的结果之后指定，沿用预注册的规则与 K。第二圈更新造成的任务能力损失（−2.2）超过了我们为更新设定的安全阈值（−2.0），该圈作为探索性结果报告。</li>
+<li><b>第二圈每圈只有一个头。</b>一个 dev 选出的模型，所以圈与圈之间的变化包含选中哪个方案的采样噪声。</li>
+<li><b>范围。</b>单一模型家族、单一任务；127 题留出集（单次测量 s.d. ≈ 0.015）；3 种 rollout 缺陷 + 1 种封存缺陷；仅监督目标；方案由更强的外部编码 agent 实现（各条件相同）。</li>
+</ul>
+
+<h2 id="conclusion"><span class="no">6</span>结论</h2>
+<p>Minimal-RSI 让递归自我改进闭环的每一步在可检验的规模上真实发生，并测量了两圈。在更小的模型上练习、再以 on-policy rehearsal 的更新加以巩固，在同一步里提高了模型的改进能力与任务能力；它自我设计的训练在开发集选择下比基座高 4.6 个点、比不经练习的同一流程高 2.1 个点；它为基座设计的方案趋向更好，幅度在本研究无法分辨的范围内。第二圈对任务能力没有可检出的增益。能确定的是：在这个规模上自我设计的训练通常有害，它的成功可以由开发集预测，rehearsal 的来源决定了更新是有益还是毁灭性的，而闭环的限制性资源是真实实验的信息速率。更一般地，这两圈提示的结论是：仅凭自己的输出改进自己的模型，只是在重新分配它已有的东西；自我改进得以持续的速率，等于模型推导不出的事实进入闭环的速率。接下来的问题是：迁移的趋势在足以判定的 K 下是否成立，以及可增长的经验证任务池是否会改变"设计"与"选择"二者中哪一个值得去学。</p>
+
+
+
+<p class="note">本页面为技术报告；实验代码与运行记录暂未公开。<br>Hao Chen · haochen2115@gmail.com</p>
+</div>
+</div></body></html>

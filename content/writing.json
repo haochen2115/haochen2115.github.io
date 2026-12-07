@@ -1,9 +1,27 @@
 {
-  "topics": [
-    { "id": "rsi", "name": "RSI" },
-    { "id": "embodied-ai", "name": "Embodied AI" }
+  "types": [
+    {
+      "id": "report",
+      "name": "Report",
+      "plural": "Reports"
+    },
+    {
+      "id": "essay",
+      "name": "Essay",
+      "plural": "Essays"
+    }
   ],
-  "reports": [
+  "topics": [
+    {
+      "id": "rsi",
+      "name": "RSI"
+    },
+    {
+      "id": "embodied-ai",
+      "name": "Embodied AI"
+    }
+  ],
+  "posts": [
     {
       "slug": "gameplay-rsi",
       "date": "2026-11-16",
@@ -11,7 +29,13 @@
       "title": "GamePlayRSI",
       "desc": "Measuring the self-improvement of models with games.",
       "zh": "zh.html",
-      "moved_from": ["/GamePlayRSI/", "/rsi/GamePlayRSI/", "/rsi-notes/GamePlayRSI/"]
+      "moved_from": [
+        "/GamePlayRSI/",
+        "/rsi/GamePlayRSI/",
+        "/rsi-notes/GamePlayRSI/",
+        "/reports/gameplay-rsi/"
+      ],
+      "type": "report"
     },
     {
       "slug": "minimal-rsi",
@@ -20,7 +44,13 @@
       "title": "Minimal-RSI",
       "desc": "Does practicing on a smaller model make a model better at improving itself?",
       "zh": "zh/",
-      "moved_from": ["/minimal-rsi/", "/rsi/minimal-rsi/", "/rsi-notes/minimal-rsi/"]
+      "moved_from": [
+        "/minimal-rsi/",
+        "/rsi/minimal-rsi/",
+        "/rsi-notes/minimal-rsi/",
+        "/reports/minimal-rsi/"
+      ],
+      "type": "report"
     },
     {
       "slug": "nobody-told-it",
@@ -29,7 +59,13 @@
       "title": "Nobody Had to Tell It",
       "desc": "Can a home robot go from doing what it is asked to holding a household duty?",
       "zh": "zh/",
-      "moved_from": ["/nobody-told-it/", "/embodied-ai/nobody-told-it/", "/embodied-notes/nobody-told-it/"]
+      "moved_from": [
+        "/nobody-told-it/",
+        "/embodied-ai/nobody-told-it/",
+        "/embodied-notes/nobody-told-it/",
+        "/reports/nobody-told-it/"
+      ],
+      "type": "report"
     },
     {
       "slug": "settling-in",
@@ -38,7 +74,13 @@
       "title": "Settling In",
       "desc": "Does a home robot get better the longer it lives in a home?",
       "zh": "zh/",
-      "moved_from": ["/settling-in/", "/embodied-ai/settling-in/", "/embodied-notes/settling-in/"]
+      "moved_from": [
+        "/settling-in/",
+        "/embodied-ai/settling-in/",
+        "/embodied-notes/settling-in/",
+        "/reports/settling-in/"
+      ],
+      "type": "report"
     },
     {
       "slug": "nthgame",
@@ -47,8 +89,16 @@
       "title": "NthGame: How far are we from a lifelong game agent?",
       "desc": "A self-programming agent on browser games and Pokémon battles: it improves within a game, but what it learns does not transfer.",
       "zh": "zh.html",
-      "moved_from": ["/nthgame-report/", "/rsi/nthgame-report/", "/rsi-notes/nthgame-report/"],
-      "keep_files": ["figs/social_card.png"]
+      "moved_from": [
+        "/nthgame-report/",
+        "/rsi/nthgame-report/",
+        "/rsi-notes/nthgame-report/",
+        "/reports/nthgame/"
+      ],
+      "keep_files": [
+        "figs/social_card.png"
+      ],
+      "type": "report"
     },
     {
       "slug": "aging-arm",
@@ -57,14 +107,20 @@
       "title": "The Aging Arm",
       "desc": "Can a language-model agent notice its robot body wearing out, and cope?",
       "zh": "zh/",
-      "moved_from": ["/aging-arm/", "/embodied-ai/aging-arm/", "/embodied-notes/aging-arm/"]
+      "moved_from": [
+        "/aging-arm/",
+        "/embodied-ai/aging-arm/",
+        "/embodied-notes/aging-arm/",
+        "/reports/aging-arm/"
+      ],
+      "type": "report"
     }
   ],
-  "posts": [],
   "moved_indexes": {
-    "/rsi/": "/reports/#rsi",
-    "/rsi-notes/": "/reports/#rsi",
-    "/embodied-ai/": "/reports/#embodied-ai",
-    "/embodied-notes/": "/reports/#embodied-ai"
+    "/reports/": "/blog/",
+    "/rsi/": "/blog/",
+    "/rsi-notes/": "/blog/",
+    "/embodied-ai/": "/blog/",
+    "/embodied-notes/": "/blog/"
   }
 }

@@ -2,7 +2,7 @@
 
 **Can a home robot that does what it is asked take charge of a household job by itself?**
 
-**Read the report:** https://haochen2115.github.io/reports/nobody-told-it/ ([English](https://haochen2115.github.io/reports/nobody-told-it/en/) · [中文](https://haochen2115.github.io/reports/nobody-told-it/zh/))
+**Read the report:** https://haochen2115.github.io/blog/nobody-told-it/ ([English](https://haochen2115.github.io/blog/nobody-told-it/en/) · [中文](https://haochen2115.github.io/blog/nobody-told-it/zh/))
 
 ![A whole day of a home robot in charge: four floor plans with its route and the things it moved](assets/figs/en/day_story.png)
 
@@ -19,4 +19,4 @@ This repository hosts the report only; the experiment code is not released.
 
 ## 简介
 
-**不用交代，它也会管起来。**一个由 Claude Opus 5.5 驱动的家用机器人，在四个仿真的家里各住 30 天，管两件事：东西归位、奶奶的药按时放到位。三种交代方式：叫了才做、第一天就交给它管、先叫 10 天再交给它管。只被叫着做的机器人，第 2–5 天就在笔记里给自己立下了“没人叫也要做”的规矩，第 11 天起和被交代过的管得一样好；明确交代的价值在开局更快、家人少说一半话。报告：https://haochen2115.github.io/reports/nobody-told-it/zh/
+**不用交代，它也会管起来。**一个由 Claude Opus 5.5 驱动的家用机器人，在四个仿真的家里各住 30 天，管两件事：东西归位、奶奶的药按时放到位。三种交代方式：叫了才做、第一天就交给它管、先叫 10 天再交给它管。只被叫着做的机器人，第 2–5 天就在笔记里给自己立下了“没人叫也要做”的规矩，第 11 天起和被交代过的管得一样好；明确交代的价值在开局更快、家人少说一半话。报告：https://haochen2115.github.io/blog/nobody-told-it/zh/
