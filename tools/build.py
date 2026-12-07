@@ -98,22 +98,33 @@ def newest(d):
 FILTER_JS = """
 <script>
 (function () {
-  var type = 'all', tag = '';
-  var typeButtons = document.querySelectorAll('.filters [data-type]');
-  var tagChip = document.querySelector('.filters .active-tag');
-  function apply() {
-    typeButtons.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.type === type); });
-    tagChip.hidden = !tag;
-    tagChip.querySelector('span').textContent = tag;
-    document.querySelectorAll('.rows .row').forEach(function (r) {
-      r.hidden = (type !== 'all' && r.dataset.type !== type) || (tag && r.dataset.tags.split('|').indexOf(tag) < 0);
-    });
+  // One type and one tag at a time; each chip's count is what you would see if you clicked it.
+  var type = 'all', tag = 'all';
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.rows .row'));
+  var typeChips = document.querySelectorAll('.filters [data-type]');
+  var tagChips = document.querySelectorAll('.filters [data-filter-tag]');
+  function match(r, ty, tg) {
+    return (ty === 'all' || r.dataset.type === ty) && (tg === 'all' || r.dataset.tags.split('|').indexOf(tg) >= 0);
   }
-  typeButtons.forEach(function (b) { b.addEventListener('click', function () { type = b.dataset.type; apply(); }); });
+  function count(ty, tg) { return rows.filter(function (r) { return match(r, ty, tg); }).length; }
+  function apply() {
+    typeChips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.dataset.type === type);
+      c.querySelector('span').textContent = count(c.dataset.type, tag);
+    });
+    tagChips.forEach(function (c) {
+      var n = count(type, c.dataset.filterTag);
+      c.setAttribute('aria-pressed', c.dataset.filterTag === tag);
+      c.querySelector('span').textContent = n;
+      c.disabled = n === 0 && c.dataset.filterTag !== tag;
+    });
+    rows.forEach(function (r) { r.hidden = !match(r, type, tag); });
+  }
+  typeChips.forEach(function (c) { c.addEventListener('click', function () { type = c.dataset.type; apply(); }); });
+  tagChips.forEach(function (c) { c.addEventListener('click', function () { tag = c.dataset.filterTag; apply(); }); });
   document.querySelectorAll('.rows .tag').forEach(function (b) {
-    b.addEventListener('click', function () { tag = tag === b.dataset.tag ? '' : b.dataset.tag; apply(); });
+    b.addEventListener('click', function () { tag = tag === b.dataset.tag ? 'all' : b.dataset.tag; apply(); });
   });
-  tagChip.addEventListener('click', function () { tag = ''; apply(); });
 })();
 </script>"""
 
@@ -121,16 +132,21 @@ FILTER_JS = """
 def build_blog(d):
     posts = newest(d)
     present = [t for t in d["types"] if any(p["type"] == t["id"] for p in posts)]
-    buttons = []
-    if len(present) > 1:
-        buttons = [f'<button type="button" data-type="all" aria-pressed="true">All <span>{len(posts)}</span></button>']
-        buttons += [
-            f'<button type="button" data-type="{t["id"]}" aria-pressed="false">{t["plural"]} '
-            f'<span>{sum(p["type"] == t["id"] for p in posts)}</span></button>'
-            for t in present
-        ]
-    buttons.append('<button type="button" class="active-tag" hidden title="Clear tag filter"><span></span> ×</button>')
-    filters = f'\n    <div class="filters">{"".join(buttons)}</div>'
+    def chip(attr, value, label, n, pressed=False):
+        return (f'<button type="button" {attr}="{e(value)}" aria-pressed="{str(pressed).lower()}">'
+                f'{e(label)} <span>{n}</span></button>')
+
+    type_row = [chip("data-type", "all", "All", len(posts), True)]
+    type_row += [chip("data-type", t["id"], t["plural"], sum(p["type"] == t["id"] for p in posts)) for t in present]
+    # Tags: most used first, then alphabetical.
+    counts = {}
+    for p in posts:
+        for t in p.get("tags", []):
+            counts[t] = counts.get(t, 0) + 1
+    tag_row = [chip("data-filter-tag", "all", "All topics", len(posts), True)]
+    tag_row += [chip("data-filter-tag", t, t, n) for t, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    filters = (f'\n    <div class="filters" aria-label="Filter by type">{"".join(type_row)}</div>'
+               f'\n    <div class="filters tags" aria-label="Filter by topic">{"".join(tag_row)}</div>')
     script = FILTER_JS
     rows = "\n".join(row(d, p) for p in posts)
     body = f"""  <header class="page-head">

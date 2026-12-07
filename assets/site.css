@@ -172,8 +172,10 @@ section.plain { display: block; }
 .tag:hover { color: var(--accent); }
 span.tag { cursor: default; }
 span.tag:hover { color: var(--faint); }
-.filters [hidden] { display: none; }
 .row .extra { font-size: 13px; font-weight: 500; margin-left: 4px; white-space: nowrap; }
 .rows .row[hidden] { display: none; }
 .meta b { font-weight: 600; color: var(--text); }
-.filters .active-tag { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.filters.tags { margin-top: 10px; }
+.filters.tags button { font-size: 12.5px; padding: 6px 11px; }
+.filters button:disabled { opacity: 0.4; cursor: default; }
+.filters button:disabled:hover { border-color: var(--rule); color: var(--muted); }
