@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settling In</title>
+<meta name="description" content="Can a home robot run by a language model, with no training, get better the longer it lives in a home, and cope when the family reorganizes, its body ages, or it moves house? A 30-day simulation study.">
+<meta name="author" content="Hao Chen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same layout as the Aging Arm report: one reading column, wider figure plates, numbers in a mono face. */
+:root {
+  --bg: #f7f7f4; --paper: #ffffff; --ink: #17191b; --ink-2: #4a5056; --ink-3: #7b8188; --rule: #dedfda;
+  --accent: #b5501c; --accent-soft: #f6ebe3; --cool: #23566e; --cool-soft: #e5eef2; --plate: #fcfcfb;
+  --keep: #eb6834; --none: #7b8188;
+  --f-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131516; --paper: #1b1e20; --ink: #ecedee; --ink-2: #b7bcc1; --ink-3: #8b9197; --rule: #2e3337;
+  --accent: #f08a52; --accent-soft: #33241b; --cool: #8cc3db; --cool-soft: #17272e; --plate: #fcfcfb; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #131516; --paper: #1b1e20; --ink: #ecedee; --ink-2: #b7bcc1; --ink-3: #8b9197; --rule: #2e3337;
+  --accent: #f08a52; --accent-soft: #33241b; --cool: #8cc3db; --cool-soft: #17272e; --plate: #fcfcfb; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--f-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 740px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 96px; }
+.wide { max-width: 1040px; margin-inline: auto; }
+.lang { display: flex; justify-content: flex-end; font: 500 13px var(--f-mono); }
+.lang a { color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; }
+.lang a:hover, .lang a:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+header { display: grid; gap: 14px; margin: 28px 0 34px; }
+.eyebrow { font: 500 12.5px var(--f-mono); letter-spacing: .08em; color: var(--accent); }
+h1 { font: 700 clamp(32px, 5vw, 46px)/1.15 var(--f-display); margin: 0; text-wrap: balance; }
+.dek { font-size: 18px; color: var(--ink-2); margin: 0; }
+.byline { font: 400 14px var(--f-mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.byline b { color: var(--ink); font-weight: 500; }
+h2 { font: 700 28px/1.3 var(--f-display); margin: 64px 0 14px; text-wrap: balance; }
+h2 small { display: block; font: 500 13px var(--f-mono); color: var(--accent); letter-spacing: .06em; margin-bottom: 4px; }
+h3 { font: 700 17.5px/1.5 var(--f-body); margin: 34px 0 8px; }
+p { margin: 0 0 16px; }
+.m { font-family: var(--f-mono); font-size: .9em; font-variant-numeric: tabular-nums; }
+code { font: .86em var(--f-mono); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
+.findings { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; display: grid; gap: 12px; }
+.findings h4 { margin: 0; font: 500 13px var(--f-mono); letter-spacing: .08em; color: var(--ink-3); }
+.findings ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+figure { margin: 30px 0 32px; }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--plate); }
+figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.75; margin-top: 10px; }
+figcaption b { color: var(--ink); }
+.tbl { overflow-x: auto; margin: 18px 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 13px; }
+td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--accent-soft); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.q { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 20px 0; }
+.q p { margin: 0 0 4px; font: 500 18px/1.55 var(--f-display); }
+.q span { font-size: 13px; color: var(--ink-3); }
+ul.t { padding-left: 1.2em; margin: 0 0 16px; display: grid; gap: 6px; }
+.diagram { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.d-box { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
+.d-hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.d-cool { fill: var(--cool-soft); stroke: var(--cool); stroke-width: 1.5; }
+.d-t { fill: var(--ink); font: 700 15px var(--f-body); }
+.d-s { fill: var(--ink-2); font: 400 12.5px var(--f-body); }
+.d-a { stroke: var(--ink-3); stroke-width: 1.6; fill: none; }
+.d-ah { fill: var(--ink-3); }
+footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); display: grid; gap: 6px; }
+@media (max-width: 560px) { body { font-size: 16px; } .wrap { padding-block: 28px 64px; } h2 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="lang"><a href="../zh/index.html" lang="zh">中文</a></nav>
+
+<header>
+  <div class="eyebrow">Research report · October 2026</div>
+  <h1>Settling In: does a home robot get better the longer it lives in a home?</h1>
+  <p class="dek">People settle into a new home within weeks. We let a home robot driven by a language model live in a simulated home for 30 days, with no training, relying only on the notes and code it writes for itself. It does settle in, and it recovers quickly when the family reorganizes, when a joint in its arm slips, and when the household moves.</p>
+  <div class="byline"><span><b>Hao Chen</b></span><span>haochen2115@gmail.com</span></div>
+</header>
+
+<section class="findings" aria-label="Key findings">
+  <h4>KEY FINDINGS</h4>
+  <ol>
+    <li><strong>It gets better with time.</strong> On identical chores, the robot that remembers goes from 42% on days 1–3 to 92% on days 7–9; a copy whose memory is wiped every morning scores 38% and 25% over the same days. Over 30 days: 81% vs. 28%, at less than half the LLM cost.</li>
+    <li><strong>What it learns is the home, not dexterity.</strong> Putting things back where they belong takes knowing this family's habits, and shows the largest gap: 77% vs. 12%. Bringing something to a named place shows a much smaller one.</li>
+    <li><strong>Changes cause a dip, then recovery.</strong> When the family quietly moves things, each moved item causes exactly one mistake and is then remembered. When a joint slips, the robot diagnoses the faulty calibration itself and is back at 94% the next day.</li>
+    <li><strong>Experience survives a move.</strong> It carries "whose things go in which room" to the new house and relearns only the routes: 85% in its first 3 days there, against 39% for a robot starting from scratch in the same house.</li>
+  </ol>
+</section>
+
+<h2><small>1 · INTRODUCTION</small>Can a robot settle into a home?</h2>
+<p>Today's home robots are the same on day 100 as on the day they ship. Yet every home is different: grandma's pills live on her nightstand, not in the kitchen; the guest-room doorway is tight, so you turn sideways when carrying something; the kid keeps leaving the toy block on the dining table. People pick this up within weeks. For a robot, getting better usually means collecting data and retraining.</p>
+<p>Language models offer another route: <strong>settle in without training, using only what the robot writes down</strong>. Fast control such as navigation and grasping stays in code; the model handles the slow layer. Each day it reads yesterday's notes, does the chores, hears the family's feedback, and in the evening updates its notes, code and calibration. We ask three questions:</p>
+<ul class="t">
+  <li><strong>Learning</strong>: with nothing but its own memory, does it get better and cheaper day by day?</li>
+  <li><strong>Robustness</strong>: when the home or its body changes and memory goes stale, is it misled, or does it correct quickly?</li>
+  <li><strong>Transfer</strong>: after moving to a new house, what experience carries over?</li>
+</ul>
+<p>The hard part is the experiment. If tasks hand over everything they need, there is nothing to learn. Without a control that forgets everything but does exactly the same chores, you cannot tell learning from easier days. If the world never changes, you cannot see what stale memory does. So we do not propose a new learning algorithm. Instead we design a home in which these questions can be answered cleanly. The subject is an off-the-shelf frontier model (Claude Opus 5.5) with a working directory it can read and write freely.</p>
+
+<h2><small>2 · SETUP</small>A home that hides knowledge, changes, and pairs every chore</h2>
+<figure class="wide">
+  <img src="../assets/figs/en/scene.png" alt="Five panels: the whole house from above with the roof removed; the robot at a table; the head camera view with the detector's box around the spice jar; head depth; the wrist camera" width="1352" height="1016">
+  <figcaption><b>Figure 1　The home and what the robot senses.</b> (a) A house where one household lives; (b) the single-arm XLeRobot at a table; (c) the head camera, where a detector returns boxes for an object name; (d) head depth; (e) the wrist camera. The robot gets no object coordinates or furniture list; it has to find things with these.</figcaption>
+</figure>
+
+<h3>2.1 A robot and a home a real robot could reproduce</h3>
+<p>One rule throughout: <strong>every reading, action and change must exist on a real robot.</strong></p>
+<div class="tbl"><table>
+  <thead><tr><th></th><th>Simulation</th><th>Real counterpart</th></tr></thead>
+  <tbody>
+    <tr><td>House</td><td>Whole procedurally generated ProcTHOR houses (via MolmoSpaces), several rooms each</td><td>An ordinary home</td></tr>
+    <tr><td>Robot</td><td>Single-arm XLeRobot: omni-wheel base, SO-101 arm, RGB-D head camera, wrist camera</td><td>XLeRobot (about $660)</td></tr>
+    <tr><td>Sensing</td><td>Servo readings, wheel odometry, localization on a map; a detector that finds things by name and sometimes misses</td><td>Servos, encoders, visual SLAM, GroundingDINO</td></tr>
+    <tr><td>Acting</td><td>Friction grasps only; servos heat up and cut out on overload; dropped things stay on the floor</td><td>Same</td></tr>
+    <tr><td>Out of the box</td><td>A calibration file, a map built at installation (rooms named by the family), and basic software it can read and change</td><td>Same</td></tr>
+  </tbody>
+</table></div>
+
+<h3>2.2 Knowledge you only get by living there</h3>
+<p>Each home has a household and 5 everyday items: a pill bottle, a spice jar, a candle, a toy block and a salt shaker.</p>
+<ul class="t">
+  <li><strong>Half the items live where common sense would not guess.</strong> Anyone would guess the salt shaker goes on the kitchen table; only this family knows the pill bottle goes on the dresser in Sam's room.</li>
+  <li><strong>The family has habits.</strong> After use, things end up in one of two or three usual places.</li>
+  <li><strong>Feedback is one sentence.</strong> Wrong: "The pill bottle goes on the dining table in the living room, not in the kitchen." Right: "Thanks!" No coordinates, no map, no list.</li>
+  <li><strong>Four chores a day, of three kinds:</strong> put something back (requires knowing its home), bring something somewhere (the destination is given), and tidy a table. This separates knowing the home from manual skill.</li>
+</ul>
+
+<h3>2.3 Two lives, the same chores</h3>
+<div class="diagram wide" role="img" aria-label="Each day: the morning is set only by household and day; the robot does chores and writes a report; changes on days 10, 17 and 24; with memory the workspace carries over, without memory it is wiped.">
+<svg viewBox="0 0 980 270" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-ah"/></marker></defs>
+  <rect x="10" y="20" width="210" height="96" rx="10" class="d-box"/><text x="26" y="48" class="d-t">Morning</text><text x="26" y="74" class="d-s">things placed by habit,</text><text x="26" y="94" class="d-s">identical in both lives</text>
+  <path d="M224,68 L262,68" class="d-a" marker-end="url(#ah)"/>
+  <rect x="266" y="20" width="210" height="96" rx="10" class="d-box"/><text x="282" y="48" class="d-t">Chores</text><text x="282" y="74" class="d-s">4 requests, any order;</text><text x="282" y="94" class="d-s">one line of feedback each</text>
+  <path d="M480,68 L518,68" class="d-a" marker-end="url(#ah)"/>
+  <rect x="522" y="20" width="210" height="96" rx="10" class="d-box"/><text x="538" y="48" class="d-t">Evening</text><text x="538" y="74" class="d-s">update notes, code,</text><text x="538" y="94" class="d-s">calibration; write a report</text>
+  <path d="M736,68 L774,68" class="d-a" marker-end="url(#ah)"/>
+  <rect x="778" y="20" width="192" height="96" rx="10" class="d-hot"/><text x="794" y="48" class="d-t">Days 10, 17, 24</text><text x="794" y="74" class="d-s">reorganize, slip, move</text>
+  <path d="M874,120 C874,200 120,200 116,124" class="d-a" marker-end="url(#ah)"/>
+  <rect x="196" y="168" width="290" height="76" rx="10" class="d-cool"/><text x="212" y="194" class="d-t">Memory: workspace carries over</text><text x="212" y="218" class="d-s">notes, its own code, calibration</text>
+  <rect x="510" y="168" width="290" height="76" rx="10" class="d-box"/><text x="526" y="194" class="d-t">No memory: wiped every day</text><text x="526" y="218" class="d-s">everything else identical</text>
+</svg>
+</div>
+<p>This is the core of the design. Where things are each morning, and which chores are asked for, <strong>depend only on the household and the day</strong>, never on what the robot did the day before. So the robot with memory and the one without face the same morning and the same four chores every day, and can be compared chore by chore without assuming that all days are equally hard. Changes to the body, on the other hand, persist: the memoryless robot wakes up with the same slipped joint, it just doesn't remember. Both receive word-for-word the same instructions and are not told which condition they are in.</p>
+
+<h3>2.4 Three changes</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Day</th><th>Change</th><th>Announced</th><th>Question</th></tr></thead>
+  <tbody>
+    <tr><td class="n">10</td><td>The family reorganizes: 2 items get new places</td><td>No</td><td>When memory is stale, is it misled? How fast does it correct?</td></tr>
+    <tr><td class="n">17</td><td>The shoulder joint slips by about 13°; factory grasps all fail</td><td>No</td><td>Does it notice its own body changed, and recalibrate?</td></tr>
+    <tr><td class="n">24</td><td>Move to a different house; same people, same things</td><td>Yes</td><td>What carries over, and what must be relearned?</td></tr>
+  </tbody>
+</table></div>
+<p>There are 4 homes, each starting in a different house. For 3 of them the moves form a loop: each household moves into the house another household started in, so "moving in with experience" and "starting from scratch" can be compared in the same house. Each home is lived in for 30 days per condition, 240 days in all.</p>
+
+<h2><small>3 · RESULTS</small>It settles in, and recovers from change</h2>
+<figure class="wide">
+  <img src="../assets/figs/en/adaptation_curves.png" alt="Three panels: chores done per day, robot time per day, LLM cost per day; orange with memory, grey without; vertical lines on days 10, 17 and 24" width="2250" height="690">
+  <figcaption><b>Figure 2　Adaptation curves</b> (4 homes, 4 chores a day). (a) From day 3, the robot with memory leads every day, mostly at 80–100% after day 6, dipping once at each change and recovering; the memoryless control on the same chores stays mostly at 10–50%. (b)(c) With memory it uses less robot time and less LLM spend per day.</figcaption>
+</figure>
+<div class="tbl"><table>
+  <thead><tr><th></th><th class="n">Memory</th><th class="n">No memory</th></tr></thead>
+  <tbody>
+    <tr><td>Chores done in 30 days</td><td class="n">390/480 (81%)</td><td class="n">134/480 (28%)</td></tr>
+    <tr><td>Days 1–3</td><td class="n">42%</td><td class="n">38%</td></tr>
+    <tr class="hl"><td>Days 7–9</td><td class="n">92%</td><td class="n">25%</td></tr>
+    <tr><td>LLM cost per day (days 1–3 → 27–30)</td><td class="n">$2.60 → $1.47</td><td class="n">$3.61 → $3.95</td></tr>
+    <tr><td>Robot time per day (same)</td><td class="n">20 → 16 min</td><td class="n">26 → 24 min</td></tr>
+  </tbody>
+</table></div>
+<p>The two start level and quickly separate, in the same direction in all 4 homes. Pairing the 480 chores: 283 succeeded only with memory, 27 only without (McNemar <span class="m">p = 6×10⁻⁵⁵</span>). Most of the learning happens in the first week: over days 1–9, each extra day clearly raises the odds of success with memory and leaves them flat without (memory × day interaction <span class="m">p = 1×10⁻⁶</span>).</p>
+
+<h3>3.1 It learns the home, not dexterity</h3>
+<figure class="wide">
+  <img src="../assets/figs/en/by_kind.png" alt="Bar chart: success with and without memory for four kinds of chore" width="1125" height="495">
+  <figcaption><b>Figure 3　By kind of chore.</b> Chores that require knowing this household (putting back, leaving in place) show the largest gaps; bringing something to a named place shows the smallest.</figcaption>
+</figure>
+<p>Putting back: 77% vs. 12%. Without memory the robot can only guess, and half the homes defy common sense, so it is wrong again and again. Chores where the item is already home show the same pattern (88% vs. 30%): not knowing this is its home, the robot moves it away. Bringing something to a named place differs far less (83% vs. 56%); the remaining gap comes from knowing where to look and how to grip.</p>
+<p>What does the memory look like? Each robot invented its own format, some as prose notes and others as structured data, with much the same content: where each table is, how high, which side can be reached from, which doorway jams, where each item lives, and lessons about grasping. They also kept rewriting the factory software ("don't force a drive when there is no path", "turn slowly while holding something"). Robots in different homes independently wrote down the same lesson:</p>
+<div class="q"><p>"Do not guess homes by stereotype (toy-&gt;kid's room, pills-&gt;kitchen): both guesses were wrong."</p><span>Home 2, notes on day 9</span></div>
+<figure class="wide">
+  <img src="../assets/figs/en/memory_growth.png" alt="Two line charts: in 4 homes, the robot's notes and code grow with the days" width="1500" height="510">
+  <figcaption><b>Figure 4　Memory growth.</b> (a) Notes grow steadily to 77–169 KB over 30 days; (b) code written or changed grows to 1,300–2,400 lines, fastest after the joint slips.</figcaption>
+</figure>
+
+<h3>3.2 The family reorganizes: one mistake per moved item</h3>
+<p>On day 10, two items in each home quietly get new places. Across 4 homes and 8 items the outcome is the same: <strong>each moved item misleads the robot exactly once</strong>. Once corrected, it updates its notes the same day and does not repeat the mistake.</p>
+<div class="q"><p>"Homes are not permanent. "Confirmed" only means "true last time"."</p><span>Home 2, report on day 10</span></div>
+<p>Success falls from 92% to 69% that day and recovers within 3 days; how deep and how long depends on when the moved item is next asked for. Only once did old memory make it worse than the memoryless control: in home 4 on day 10, it carried both moved items back to their old places while the control happened to guess right. It was ahead again the next day.</p>
+
+<h3>3.3 A joint slips: it finds the fault itself</h3>
+<p>On day 17 the shoulder joint silently shifts by about 13°, and grasps based on the old calibration all miss. Success falls from 85% to 69% that day and is back at 94% the next. All 4 robots traced the cause within a day or two, each in its own way: projecting where the hand should be into the camera image, touching the table with an empty gripper, or refitting the joint offsets from depth. Two of them turned the check into a morning routine.</p>
+<p>The memoryless robot, by contrast, must rediscover its slipped shoulder <strong>every day</strong>: the change to its body persists, what it learns does not. On 37 of its 56 days after day 17 it recalibrated, arriving at almost the same values as the robot with memory, and forgot them by the next morning.</p>
+
+<h3>3.4 Moving house: keep the rules, relearn the routes</h3>
+<p>On moving day, every robot with memory first archived its old notes and started new ones for the new house. It took along the rule that "things go by owner and by room", what it knew about its own body, and its improved code; it relearned the layout, the routes and the doors.</p>
+<div class="tbl"><table>
+  <thead><tr><th>First 3 days in the new house</th><th class="n">Success</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>Memory, moving in with experience</td><td class="n">85%</td></tr>
+    <tr><td>No memory: same household, same house, same chores</td><td class="n">19%</td></tr>
+    <tr><td>Same house, another household moving in on day 1</td><td class="n">39%</td></tr>
+    <tr><td>Reference: the robot with memory in its first house</td><td class="n">42%</td></tr>
+  </tbody>
+</table></div>
+<p>Moving in with experience beats starting from scratch in the same house by a wide margin. What transfers is not only this family's habits but also skills and self-knowledge that work in any house. Home 4 recovered most slowly: two items were hidden behind a cardboard box in the new house, and twice it dropped something while carrying it. It was back to a perfect day on day 4.</p>
+
+<h2><small>4 · DISCUSSION</small>Lessons for experiments like this</h2>
+<p><strong>The memoryless baseline is not flat.</strong> It falls from 35% over days 1–9 to 25% afterwards, for two reasons. After the reorganization, some items moved from guessable places to hard-to-guess ones. And after the joint slips, the robot has to repair itself every morning before it can work. In home 4 the new place happened to be the robot's default guess, and the baseline went up instead. Comparing day 30 with day 1, or against an assumed flat line, would credit memory with changes in the world; chore-by-chore pairing is needed.</p>
+<p><strong>Per-task timers can be optimized away.</strong> Each chore was timed from its start, with an 8-minute limit. One robot found that by putting everything in place first and then starting and finishing each chore, every chore took no time at all. This broke no rule and the successes were real, but it means per-chore time cannot measure cost. We use total robot time per day instead, and judge whether a chore was already done from the morning's state.</p>
+<p><strong>Self-modification cuts both ways.</strong> One day a robot changed its own carrying code so that it turned too fast, flung three items onto the floor and completed only 1 of 4 chores. It noticed and fixed this the same day. Remembering experience also means remembering mistakes, until they are corrected.</p>
+
+<h2><small>5 · LIMITATIONS</small></h2>
+<ul class="t">
+  <li><strong>Simulation only.</strong> Everything is designed to be reproducible on an XLeRobot; the next step is a few days in a real home.</li>
+  <li><strong>Small scale.</strong> Four homes with four chores a day make single days noisy; the conclusions rest on averages over days and on all four homes agreeing.</li>
+  <li><strong>Limited chores.</strong> Putting back, bringing and tidying only, on tables 0.70–0.86 m high; no drawers or cupboard doors.</li>
+  <li><strong>Mechanism not isolated.</strong> Whether the gains come from notes, code or calibration still needs ablations that remove each in turn.</li>
+</ul>
+
+<h2><small>APPENDIX</small>Details</h2>
+<ul class="t">
+  <li><strong>Simulation.</strong> MuJoCo 3.5; houses from ProcTHOR-10k via MolmoSpaces; the robot is the XLeRobot base with an SO-101 arm (MuJoCo Menagerie model) on a 0.89 m cart.</li>
+  <li><strong>Items.</strong> Five small items (at most 6 cm tall), because the SO-101 gripper cannot hold thin rods, flat boxes or tall bottles reliably. Out-of-the-box grasps succeed about 91% of the time; placements 28 of 29.</li>
+  <li><strong>Each day.</strong> One Claude Code session (Claude Opus 5.5) with three tools (shell, read and write files), sandboxed to the robot's interface and its own working directory. Daily limits: 3,000 s of robot time, 800 images, 800 detector calls. Each chore is limited to 480 s; success is judged in simulation from the surface the item ends up on.</li>
+  <li><strong>Homes.</strong> Home 1: house 8 → 154; home 2: 154 → 65; home 3: 65 → 8; home 4: 71 → 72.</li>
+  <li><strong>Statistics.</strong> Paired test: exact McNemar (480 pairs). Learning rate: logistic regression over days 1–9 with home fixed effects and a memory × day interaction. Both tests treat chores as independent, which is why we also require all four homes to agree.</li>
+  <li><strong>Audit.</strong> Every session was checked for access to the simulator's internals, ground truth or other sessions; none of the 240 had any.</li>
+</ul>
+
+<footer>
+  <div><b>Hao Chen</b> · haochen2115@gmail.com</div>
+  <div>October 2026. A simulation study; every number comes from the experiments above.</div>
+</footer>
+</div>
+</body>
+</html>
