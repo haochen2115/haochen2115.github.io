@@ -18,6 +18,33 @@
   ],
   "posts": [
     {
+      "href": "https://www.robot-daily-exam.com/",
+      "date": "2026-12-09",
+      "type": "project",
+      "title": "Robot Daily Exam",
+      "desc": "A benchmark where a robot-use agent works 10 consecutive workdays in six workplaces and has to improve across days from user feedback.",
+      "tags": [
+        "Embodied AI",
+        "Agent",
+        "RSI",
+        "Memory"
+      ],
+      "links": [
+        {
+          "label": "Paper",
+          "href": "https://arxiv.org/abs/2612.15352"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/tapeo-ai/robot-daily-exam"
+        },
+        {
+          "label": "Page",
+          "href": "https://www.robot-daily-exam.com/"
+        }
+      ]
+    },
+    {
       "slug": "gameplay-rsi",
       "date": "2026-11-16",
       "title": "GamePlayRSI",
