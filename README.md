@@ -4,12 +4,13 @@ Personal homepage and blog, served at https://haochen2115.github.io/.
 
 | Path | What |
 |---|---|
-| `index.html` | Homepage. The "Recent" list is generated. |
+| `index.html` | Homepage. The "Recent" log is generated. |
 | `blog/<slug>/` | Every post, each a self-contained page (reports often have `en/` and `zh/`). |
 | `blog/index.html` | The Blog tab. Generated. |
 | `content/writing.json` | Every entry on the Blog tab: title, date, type (`report`, `essay` or `project`), tags, links, old addresses. |
 | `tools/build.py` | Regenerates the Blog tab, the homepage list, and redirect pages. |
-| `assets/site.css` | Shared style for the homepage and the Blog tab. |
+| `assets/site.css` | Shared style (terminal theme) for the homepage and the Blog tab. |
+| `assets/site.js` | Filters with live counts, the homepage agent trace, the status line and keyboard shortcuts. |
 
 Entries come in three types, shown as labels with a filter on the Blog tab:
 **Report** (an experiment: a question, a setup, and what came out of it) and

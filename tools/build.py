@@ -7,13 +7,14 @@ Entries of type "project" have an "href" (repo or page) instead of a slug and ar
 
 It writes:
   - blog/index.html (the Blog tab: every post, reports and essays, newest first)
-  - the "Recent Writing" list on the homepage, between the build:recent markers
+  - the "Recent" log on the homepage, between the build:recent markers
   - redirect pages for every old address listed under moved_from / moved_indexes
 """
 import datetime
 import html
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -40,10 +41,23 @@ def nav(active):
         f'<a href="{href}"{current if name == active else ""}>{name}</a>'
         for name, href in (("Home", "/"), ("Blog", "/blog/"))
     )
-    return f'<nav class="site-nav"><a class="brand" href="/">Hao Chen</a><div class="tabs">{links}</div></nav>'
+    return ('<nav class="top" aria-label="Site"><div class="wrap">'
+            '<a class="brand" href="/"><b>hao@chen</b><span>:~$</span> Hao Chen</a>'
+            f'<div class="tabs">{links}</div></div></nav>')
 
 
-def shell(title, description, active, body, script=""):
+def status(path, home):
+    return f"""<div class="status" aria-hidden="true">
+  <span class="mode">NORMAL</span>
+  <span class="seg path">{path}</span>
+  <span class="seg">§<b id="st-sec" data-home="{home}">{home}</b></span>
+  <span class="grow"></span>
+  <span class="seg hint">1–9 jump · e expand/collapse</span>
+  <span class="seg" id="st-pct">0%</span>
+</div>"""
+
+
+def shell(title, description, active, body, path="~/hao-chen/blog/", home="blog"):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -51,16 +65,25 @@ def shell(title, description, active, body, script=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
+<meta name="theme-color" content="#080b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="page">
-  {nav(active)}
+<div class="crt" aria-hidden="true"></div>
+
+{nav(active)}
+
+<main class="wrap">
 {body}
-</div>{script}
+</main>
+
+{status(path, home)}
+
+<script src="/assets/site.js"></script>
 </body>
 </html>
 """
@@ -82,84 +105,67 @@ def row(d, p, tag_buttons=True):
     )
     links = ([{"label": "中文", "href": url(p) + p["zh"]}] if p.get("zh") else []) + p.get("links", [])
     extra = "".join(f' <a class="extra" href="{e(l["href"])}">{e(l["label"])}</a>' for l in links)
-    desc = f"\n          <p>{e(p.get('desc', ''))}{extra}</p>" if p.get("desc") or extra else ""
-    return f"""      <li class="row" data-type="{p['type']}" data-tags="{e('|'.join(p.get('tags', [])))}">
-        <span class="row-date">{p['date']}</span>
-        <div><a class="row-title" href="{e(url(p))}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span>{tags}{desc}</div>
-      </li>"""
+    desc = f"\n            <p>{e(p.get('desc', ''))}{extra}</p>" if p.get("desc") or extra else ""
+    return f"""        <li class="row" data-type="{p['type']}" data-tags="{e('|'.join(p.get('tags', [])))}">
+          <span class="row-date">{p['date']}</span>
+          <div><a class="row-title" href="{e(url(p))}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span><span class="tags">{tags}</span>{desc}</div>
+        </li>"""
 
 
 def newest(d):
     return sorted(d["posts"], key=lambda p: p["date"], reverse=True)
 
 
-# ---------------------------------------------------------------- pages
-
-FILTER_JS = """
-<script>
-(function () {
-  // One type and one tag at a time; each chip's count is what you would see if you clicked it.
-  var type = 'all', tag = 'all';
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.rows .row'));
-  var typeChips = document.querySelectorAll('.filters [data-type]');
-  var tagChips = document.querySelectorAll('.filters [data-filter-tag]');
-  function match(r, ty, tg) {
-    return (ty === 'all' || r.dataset.type === ty) && (tg === 'all' || r.dataset.tags.split('|').indexOf(tg) >= 0);
-  }
-  function count(ty, tg) { return rows.filter(function (r) { return match(r, ty, tg); }).length; }
-  function apply() {
-    typeChips.forEach(function (c) {
-      c.setAttribute('aria-pressed', c.dataset.type === type);
-      c.querySelector('span').textContent = count(c.dataset.type, tag);
-    });
-    tagChips.forEach(function (c) {
-      var n = count(type, c.dataset.filterTag);
-      c.setAttribute('aria-pressed', c.dataset.filterTag === tag);
-      c.querySelector('span').textContent = n;
-      c.disabled = n === 0 && c.dataset.filterTag !== tag;
-    });
-    rows.forEach(function (r) { r.hidden = !match(r, type, tag); });
-  }
-  typeChips.forEach(function (c) { c.addEventListener('click', function () { type = c.dataset.type; apply(); }); });
-  tagChips.forEach(function (c) { c.addEventListener('click', function () { tag = c.dataset.filterTag; apply(); }); });
-  document.querySelectorAll('.rows .tag').forEach(function (b) {
-    b.addEventListener('click', function () { tag = tag === b.dataset.tag ? 'all' : b.dataset.tag; apply(); });
-  });
-})();
-</script>"""
+def chip(attr, value, label, n, pressed=False):
+    return (f'<button type="button" {attr}="{e(value)}" aria-pressed="{str(pressed).lower()}">'
+            f'{e(label)}<span>{n}</span></button>')
 
 
-def build_blog(d):
-    posts = newest(d)
-    present = [t for t in d["types"] if any(p["type"] == t["id"] for p in posts)]
-    def chip(attr, value, label, n, pressed=False):
-        return (f'<button type="button" {attr}="{e(value)}" aria-pressed="{str(pressed).lower()}">'
-                f'{e(label)} <span>{n}</span></button>')
-
-    type_row = [chip("data-type", "all", "All", len(posts), True)]
-    type_row += [chip("data-type", t["id"], t["plural"], sum(p["type"] == t["id"] for p in posts)) for t in present]
-    # Tags: most used first, then alphabetical.
+def tag_counts(posts):
+    """Tags of these posts, most used first, then alphabetical."""
     counts = {}
     for p in posts:
         for t in p.get("tags", []):
             counts[t] = counts.get(t, 0) + 1
-    tag_row = [chip("data-filter-tag", "all", "All topics", len(posts), True)]
-    tag_row += [chip("data-filter-tag", t, t, n) for t, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
-    filters = (f'\n    <div class="filters" aria-label="Filter by type">{"".join(type_row)}</div>'
-               f'\n    <div class="filters tags" aria-label="Filter by topic">{"".join(tag_row)}</div>')
-    script = FILTER_JS
+    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def tag_filter(posts):
+    chips = [chip("data-filter-tag", "all", "*", len(posts), True)]
+    chips += [chip("data-filter-tag", t, t, n) for t, n in tag_counts(posts)]
+    return f'<div class="grep" role="group" aria-label="Filter by topic"><span>grep --tag</span>{"".join(chips)}</div>'
+
+
+def log(idx, sid, title, cmd, n, noun, inner):
+    return f"""  <details class="log" id="{sid}" open>
+    <summary><span class="caret">▾</span><span class="idx">{idx}</span><h2>{title}</h2><span class="cmd">{e(cmd)}</span><span class="count" data-noun="{noun}">{n} {noun}</span></summary>
+    <div class="log-body" data-filterable>
+{inner}
+    </div>
+  </details>"""
+
+
+# ---------------------------------------------------------------- pages
+
+def build_blog(d):
+    posts = newest(d)
+    present = [t for t in d["types"] if any(p["type"] == t["id"] for p in posts)]
+    type_chips = [chip("data-type", "all", "*", len(posts), True)]
+    type_chips += [chip("data-type", t["id"], t["plural"], sum(p["type"] == t["id"] for p in posts)) for t in present]
+    filters = (f'      <div class="grep" role="group" aria-label="Filter by type"><span>ls --type</span>{"".join(type_chips)}</div>\n'
+               f'      {tag_filter(posts)}')
     rows = "\n".join(row(d, p) for p in posts)
+    kinds = ", ".join(t["plural"].lower() for t in present)
     body = f"""  <header class="page-head">
-    <h1>Blog</h1>{filters}
+    <div class="prompt"><b>$</b> cd ~/blog</div>
+    <h1>Blog</h1>
+    <p class="sub">{len(posts)} entries: {kinds}.</p>
   </header>
-  <section class="plain">
-    <ol class="rows">
-{rows}
-    </ol>
-  </section>"""
+
+{log("01", "posts", "Posts", "ls -t ./blog", len(posts), "entries", filters + chr(10) + '      <ol class="rows">' + chr(10) + rows + chr(10) + "      </ol>")}"""
     (ROOT / "blog").mkdir(exist_ok=True)
     (ROOT / "blog" / "index.html").write_text(
-        shell("Blog · Hao Chen", "Reports and essays by Hao Chen.", "Blog", body, script), encoding="utf-8"
+        shell("Blog · Hao Chen", "Reports and essays by Hao Chen.", "Blog", body), encoding="utf-8"
     )
 
 
@@ -168,14 +174,16 @@ def build_home(d):
     home = ROOT / "index.html"
     s = home.read_text(encoding="utf-8")
     a, b = s.index(start) + len(start), s.index(end)
-    rows = "\n".join(row(d, p, tag_buttons=False) for p in newest(d)[:5])
-    block = f"""
-    <ol class="rows">
-{rows}
-    </ol>
-    <p class="more"><a href="/blog/">All posts →</a></p>
-    """
-    home.write_text(s[:a] + block + s[b:], encoding="utf-8")
+    recent = newest(d)[:5]
+    rows = "\n".join(row(d, p) for p in recent)
+    inner = (f"      {tag_filter(recent)}\n      <ol class=\"rows\">\n{rows}\n      </ol>\n"
+             f'      <p class="more"><a href="/blog/">All posts →</a></p>')
+    block = "\n" + log("02", "recent", "Recent", f"tail -n {len(recent)} recent.log", len(recent), "entries", inner) + "\n  "
+    s = s[:a] + block + s[b:]
+    # The agent trace's static fallback for the newest entry (site.js refreshes it too).
+    s = re.sub(r'(<span data-fill="latest">)[^<]*(</span>)',
+               lambda m: m.group(1) + e(f"{recent[0]['date']} {recent[0]['title']}") + m.group(2), s)
+    home.write_text(s, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- redirects
@@ -227,7 +235,7 @@ def build_redirects(d):
 
 POST_TEMPLATE = """  <article class="post">
     <header class="page-head">
-      <p class="meta">{date}</p>
+      <div class="prompt">{date}</div>
       <h1>{title}</h1>
     </header>
     <p>Write here.</p>
@@ -243,7 +251,8 @@ def new_post(slug, title, kind):
     date = datetime.date.today().isoformat()
     out = ROOT / "blog" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=False)
-    out.write_text(shell(f"{title} · Hao Chen", title, "Blog", POST_TEMPLATE.format(date=date, title=e(title))), encoding="utf-8")
+    out.write_text(shell(f"{title} · Hao Chen", title, "Blog", POST_TEMPLATE.format(date=date, title=e(title)),
+                         path=f"~/hao-chen/blog/{slug}/", home=slug), encoding="utf-8")
     d["posts"].insert(0, {"slug": slug, "date": date, "type": kind, "title": title, "desc": "", "tags": []})
     save(d)
     print(f"created {out.relative_to(ROOT)}; fill in desc (and tags, links) in content/writing.json, then run build")
