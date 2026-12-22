@@ -5,127 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hao Chen</title>
 <meta name="description" content="Hao Chen — LLM post-training, agents, recursive self-improvement and embodied AI.">
-<meta name="theme-color" content="#080b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="crt" aria-hidden="true"></div>
+<div class="page">
+  <nav class="site-nav"><a class="brand" href="/">Hao Chen</a><div class="tabs"><a href="/" aria-current="page">Home</a><a href="/blog/">Blog</a></div></nav>
 
-<nav class="top" aria-label="Site">
-  <div class="wrap">
-    <a class="brand" href="/"><b>hao@chen</b><span>:~$</span> Hao Chen</a>
-    <div class="tabs"><a href="/" aria-current="page">Home</a><a href="/blog/">Blog</a></div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <header class="hero">
-    <div class="who">
-      <div class="prompt"><b>$</b> whoami</div>
-      <h1>Hao Chen</h1>
-      <div class="prompt"><b>$</b> ls ~/links</div>
-      <nav class="links" aria-label="Profiles">
-        <a href="mailto:haochen2115@gmail.com">Email</a>
-        <a href="https://scholar.google.com/citations?user=OtxseTcAAAAJ">Google Scholar</a>
-        <a href="https://github.com/haochen2115">GitHub</a>
-        <a href="https://x.com/hao37660097">X</a>
-        <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a>
-        <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>
-      </nav>
-      <div class="interests">
-        <h2><span class="cm"># Research Interests</span><b>$</b> cat research_interests.txt</h2>
-        <ul>
-          <li>Artificial Intelligence</li><li>Machine Learning</li><li>Large Language Model</li><li>Embodied AI</li><li>RSI (Recursive Self-Improvement)</li><li>AGI, ASI</li>
-        </ul>
-      </div>
+  <header>
+    <h1>Hao Chen</h1>
+    <div class="intro">
+      <p>I am an algorithm engineer at Tencent, working on <b>recursive self-improvement (RSI)</b> and <b>LLM agents</b>. My focus is agents that improve themselves, from games to robots.</p>
+      <p>Previously at Ant Group, I worked on <b>full-cycle LLM post-training</b> for finance, from continued pretraining to SFT, DPO and PPO. I hold a master's degree in Robotics and AI from Tongji University, where I worked on <b>humanoid robots</b>.</p>
     </div>
-
-    <div class="term" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span>agent-loop — render homepage</span></div>
-      <div class="loop"><span data-ph="o">observe</span><em>→</em><span data-ph="a">act</span><em>→</em><span data-ph="i">improve</span><em>↺</em></div>
-<div class="trace"><span class="ln" data-cmd="1"><span class="c">$ agent run --task "render homepage"</span></span>
-<span class="ln" data-ph="o"><span class="ph o">[observe]</span>ls ./sections</span>
-<span class="ln" data-ph="o"><span class="ph"></span>highlights recent job education publications contact</span>
-<span class="ln" data-ph="a"><span class="ph a">[act]</span>render hero → "Hao Chen"</span>
-<span class="ln" data-ph="o"><span class="ph o">[observe]</span>read recent.log → <span data-fill="recent">5</span> entries</span>
-<span class="ln" data-ph="o"><span class="ph"></span>latest: <span data-fill="latest">2026-12-09 Robot Daily Exam</span></span>
-<span class="ln" data-ph="a"><span class="ph a">[act]</span>render publications (<span data-fill="pubs">7</span>)</span>
-<span class="ln" data-ph="a"><span class="ph a">[act]</span>render job (<span data-fill="jobs">2</span>) · education (<span data-fill="schools">2</span>)</span>
-<span class="ln" data-ph="i"><span class="ph i">[improve]</span>check: readable without animation <span class="ok">✓</span></span>
-<span class="ln" data-ph="i"><span class="ph i">[improve]</span>check: prefers-reduced-motion <span class="ok">✓</span></span>
-<span class="ln" data-ph="d"><span class="ph d">[done]</span>ready — scroll ↓ <span class="cur"></span></span></div>
-    </div>
+    <nav class="links">
+      <a href="mailto:haochen2115@gmail.com">Email</a>
+      <a href="https://scholar.google.com/citations?user=OtxseTcAAAAJ">Google Scholar</a>
+      <a href="https://github.com/haochen2115">GitHub</a>
+      <a href="https://x.com/hao37660097">X</a>
+      <a href="https://www.zhihu.com/column/c_1768575645033091072">Zhihu</a>
+      <a href="https://www.xiaohongshu.com/user/profile/63be14260000000026005049">Xiaohongshu</a>
+    </nav>
   </header>
 
-  <details class="log" id="highlights" open>
-    <summary><span class="caret">▾</span><span class="idx">01</span><h2>Highlights</h2><span class="cmd">cat highlights.md</span><span class="count">3 items</span></summary>
-    <div class="log-body">
-      <ul class="hl">
-        <li data-k="[1]"><p>Full-cycle LLM post-training in production: continue pretrain, SFT, DPO and PPO, shipped in a high-stakes financial domain.</p></li>
-        <li data-k="[2]"><p>Multimodal agents that perceive and act: VLM-based gameplay video understanding and agentic tool use.</p></li>
-        <li data-k="[3]"><p>Robotics background with real-hardware deployment: humanoid perception, localization and RL-based control.</p></li>
-      </ul>
-    </div>
-  </details>
+  <section>
+    <h2>Research Interests</h2>
+    <p class="inline-list">
+      <span>Artificial Intelligence</span><span>Machine Learning</span><span>Large Language Model</span><span>Embodied AI</span><span>RSI (Recursive Self-Improvement)</span><span>AGI, ASI</span>
+    </p>
+  </section>
 
-  <!-- build:recent -->
-  <details class="log" id="recent" open>
-    <summary><span class="caret">▾</span><span class="idx">02</span><h2>Recent</h2><span class="cmd">tail -n 5 recent.log</span><span class="count" data-noun="entries">5 entries</span></summary>
-    <div class="log-body" data-filterable>
-      <div class="grep" role="group" aria-label="Filter by topic"><span>grep --tag</span><button type="button" data-filter-tag="all" aria-pressed="true">*<span>5</span></button><button type="button" data-filter-tag="Agent" aria-pressed="false">Agent<span>3</span></button><button type="button" data-filter-tag="Embodied AI" aria-pressed="false">Embodied AI<span>3</span></button><button type="button" data-filter-tag="Memory" aria-pressed="false">Memory<span>3</span></button><button type="button" data-filter-tag="RSI" aria-pressed="false">RSI<span>3</span></button><button type="button" data-filter-tag="Post-training" aria-pressed="false">Post-training<span>2</span></button><button type="button" data-filter-tag="Game" aria-pressed="false">Game<span>1</span></button><button type="button" data-filter-tag="LLM" aria-pressed="false">LLM<span>1</span></button></div>
-      <ol class="rows">
-        <li class="row" data-type="project" data-tags="Embodied AI|Agent|RSI|Memory">
-          <span class="row-date">2026-12-09</span>
-          <div><a class="row-title" href="https://www.robot-daily-exam.com/">Robot Daily Exam</a><span class="kind">Project</span><span class="tags"><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button><button type="button" class="tag" data-tag="Agent">Agent</button><button type="button" class="tag" data-tag="RSI">RSI</button><button type="button" class="tag" data-tag="Memory">Memory</button></span>
-            <p>A benchmark where a robot-use agent works 10 consecutive workdays in six workplaces and has to improve across days from user feedback. <a class="extra" href="https://arxiv.org/abs/2612.15352">Paper</a> <a class="extra" href="https://github.com/tapeo-ai/robot-daily-exam">Code</a> <a class="extra" href="https://www.robot-daily-exam.com/">Page</a></p></div>
-        </li>
-        <li class="row" data-type="report" data-tags="RSI|Game|Memory|Post-training">
-          <span class="row-date">2026-11-16</span>
-          <div><a class="row-title" href="/blog/gameplay-rsi/">GamePlayRSI</a><span class="kind">Report</span><span class="tags"><button type="button" class="tag" data-tag="RSI">RSI</button><button type="button" class="tag" data-tag="Game">Game</button><button type="button" class="tag" data-tag="Memory">Memory</button><button type="button" class="tag" data-tag="Post-training">Post-training</button></span>
-            <p>Measuring the self-improvement of models with games. <a class="extra" href="/blog/gameplay-rsi/zh.html">中文</a></p></div>
-        </li>
-        <li class="row" data-type="report" data-tags="RSI|Post-training|LLM">
-          <span class="row-date">2026-11-03</span>
-          <div><a class="row-title" href="/blog/minimal-rsi/">Minimal-RSI</a><span class="kind">Report</span><span class="tags"><button type="button" class="tag" data-tag="RSI">RSI</button><button type="button" class="tag" data-tag="Post-training">Post-training</button><button type="button" class="tag" data-tag="LLM">LLM</button></span>
-            <p>Does practicing on a smaller model make a model better at improving itself? <a class="extra" href="/blog/minimal-rsi/zh/">中文</a></p></div>
-        </li>
-        <li class="row" data-type="report" data-tags="Embodied AI|Agent">
-          <span class="row-date">2026-10-30</span>
-          <div><a class="row-title" href="/blog/nobody-told-it/">Nobody Had to Tell It</a><span class="kind">Report</span><span class="tags"><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button><button type="button" class="tag" data-tag="Agent">Agent</button></span>
-            <p>Can a home robot go from doing what it is asked to holding a household duty? <a class="extra" href="/blog/nobody-told-it/zh/">中文</a></p></div>
-        </li>
-        <li class="row" data-type="report" data-tags="Embodied AI|Agent|Memory">
-          <span class="row-date">2026-10-21</span>
-          <div><a class="row-title" href="/blog/settling-in/">Settling In</a><span class="kind">Report</span><span class="tags"><button type="button" class="tag" data-tag="Embodied AI">Embodied AI</button><button type="button" class="tag" data-tag="Agent">Agent</button><button type="button" class="tag" data-tag="Memory">Memory</button></span>
-            <p>Does a home robot get better the longer it lives in a home? <a class="extra" href="/blog/settling-in/zh/">中文</a></p></div>
-        </li>
-      </ol>
-      <p class="more"><a href="/blog/">All posts →</a></p>
-    </div>
-  </details>
-  <!-- /build:recent -->
+  <section>
+    <h2>Recent</h2>
+    <div><!-- build:recent -->
+    <ol class="rows">
+      <li class="row" data-type="project" data-tags="Embodied AI|Agent|RSI|Memory">
+        <span class="row-date">2026-12-09</span>
+        <div><a class="row-title" href="https://www.robot-daily-exam.com/">Robot Daily Exam</a><span class="kind">Project</span>
+          <p>A benchmark where a robot-use agent works 10 consecutive workdays in six workplaces and has to improve across days from user feedback. <a class="extra" href="https://arxiv.org/abs/2612.15352">Paper</a> <a class="extra" href="https://github.com/tapeo-ai/robot-daily-exam">Code</a> <a class="extra" href="https://www.robot-daily-exam.com/">Page</a></p></div>
+      </li>
+      <li class="row" data-type="report" data-tags="RSI|Game|Memory|Post-training">
+        <span class="row-date">2026-11-16</span>
+        <div><a class="row-title" href="/blog/gameplay-rsi/">GamePlayRSI</a><span class="kind">Report</span>
+          <p>Measuring the self-improvement of models with games. <a class="extra" href="/blog/gameplay-rsi/zh.html">中文</a></p></div>
+      </li>
+      <li class="row" data-type="report" data-tags="RSI|Post-training|LLM">
+        <span class="row-date">2026-11-03</span>
+        <div><a class="row-title" href="/blog/minimal-rsi/">Minimal-RSI</a><span class="kind">Report</span>
+          <p>Does practicing on a smaller model make a model better at improving itself? <a class="extra" href="/blog/minimal-rsi/zh/">中文</a></p></div>
+      </li>
+      <li class="row" data-type="report" data-tags="Embodied AI|Agent">
+        <span class="row-date">2026-10-30</span>
+        <div><a class="row-title" href="/blog/nobody-told-it/">Nobody Had to Tell It</a><span class="kind">Report</span>
+          <p>Can a home robot go from doing what it is asked to holding a household duty? <a class="extra" href="/blog/nobody-told-it/zh/">中文</a></p></div>
+      </li>
+      <li class="row" data-type="report" data-tags="Embodied AI|Agent|Memory">
+        <span class="row-date">2026-10-21</span>
+        <div><a class="row-title" href="/blog/settling-in/">Settling In</a><span class="kind">Report</span>
+          <p>Does a home robot get better the longer it lives in a home? <a class="extra" href="/blog/settling-in/zh/">中文</a></p></div>
+      </li>
+    </ol>
+    <p class="more"><a href="/blog/">All posts →</a></p>
+    <!-- /build:recent --></div>
+  </section>
 
-  <details class="log" id="job" open>
-    <summary><span class="caret">▾</span><span class="idx">03</span><h2>Job</h2><span class="cmd">git log --employers</span><span class="count">2 entries</span></summary>
-    <div class="log-body">
+  <section>
+    <h2>Job</h2>
+    <div>
       <div class="entry">
-        <div class="e-head"><span class="bullet">●</span><span class="org">Tencent</span><span class="date">2025 – Now</span></div>
+        <div class="entry-head"><span class="org">Tencent</span><span class="date">2025 – Now</span></div>
         <div class="role">Algorithm Engineer</div>
-        <ul class="tree">
+        <ul>
           <li>RSI for GameAgent (2026)</li>
           <li>LLM/VLM for GameAI (2025)
-            <ul><li>Agentic tool use</li><li>GamePlay Video understanding</li></ul>
+            <ul>
+              <li>Agentic tool use</li>
+              <li>GamePlay Video understanding</li>
+            </ul>
           </li>
         </ul>
       </div>
       <div class="entry">
-        <div class="e-head"><span class="bullet">●</span><span class="org">Ant Group</span><span class="date">2021 – 2025</span></div>
+        <div class="entry-head"><span class="org">Ant Group</span><span class="date">2021 – 2025</span></div>
         <div class="role">Algorithm Engineer</div>
-        <ul class="tree">
+        <ul>
           <li>LLM for Financial Agent (2023-2025)
             <ul>
               <li>Continue pretrain+SFT with financial research report and books</li>
@@ -138,15 +103,15 @@
         </ul>
       </div>
     </div>
-  </details>
+  </section>
 
-  <details class="log" id="education" open>
-    <summary><span class="caret">▾</span><span class="idx">04</span><h2>Education</h2><span class="cmd">git log --schools</span><span class="count">2 entries</span></summary>
-    <div class="log-body">
+  <section>
+    <h2>Education</h2>
+    <div>
       <div class="entry">
-        <div class="e-head"><span class="bullet">●</span><span class="org">Tongji University</span><span class="date">2018 – 2021</span></div>
+        <div class="entry-head"><span class="org">Tongji University</span><span class="date">2018 – 2021</span></div>
         <div class="role">Master, Robotics and Artificial Intelligence</div>
-        <ul class="tree">
+        <ul>
           <li><a href="https://doi.org/10.1017/S0263574720001046">Multi-sensor Fusion SLAM</a></li>
           <li>Deep Learning</li>
           <li><a href="https://rail.tongji.edu.cn/_upload/article/videos/06/e3/32693241466286c394a98d9a82eb/bbd9c4a4-d046-4d1a-9baf-1d0d6b6ffc6b.mp4">Unmanned forklift truck</a></li>
@@ -154,87 +119,79 @@
         </ul>
       </div>
       <div class="entry">
-        <div class="e-head"><span class="bullet">●</span><span class="org">Tongji University</span><span class="date">2014 – 2018</span></div>
+        <div class="entry-head"><span class="org">Tongji University</span><span class="date">2014 – 2018</span></div>
         <div class="role">Bachelor, Control Science and Engineering</div>
-        <ul class="tree">
+        <ul>
           <li><a href="https://github.com/haochen2115/Nao_Behavior_RL">RL Behavior Control For Soccer Robot</a></li>
           <li><a href="https://rail.tongji.edu.cn/_upload/article/videos/4b/94/d21fb4bb478fb7cb86f7d8eccea5/921f8edc-3e54-4249-b954-350dd248a317.mp4">Robocup SPL China, Champion (2018)</a></li>
           <li>Smart Car Racing Contest, First Place (2017)</li>
         </ul>
       </div>
     </div>
-  </details>
+  </section>
 
-  <details class="log" id="publications" open>
-    <summary><span class="caret">▾</span><span class="idx">05</span><h2>Publications</h2><span class="cmd">cat publications.bib</span><span class="count">7 papers</span></summary>
-    <div class="log-body">
-      <ol class="pubs">
-        <li>
-          <span class="venue-tag">arXiv 2026</span>
+  <section>
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li>
+        <div>
           <span class="pub-title"><a href="https://arxiv.org/abs/2612.15352">Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work</a></span>
           <div class="authors">Jiaji Deng, <b>Hao Chen</b>, Yue Wu, Zhaoyang Liu, and Bolin Ding.</div>
-          <div class="venue"><em>arXiv preprint arXiv:2612.15352</em>. 2026. <a href="https://github.com/tapeo-ai/robot-daily-exam">Code</a> · <a href="https://www.robot-daily-exam.com/">Project Page</a></div>
-        </li>
-        <li>
-          <span class="venue-tag">NeurIPS 2026 Workshop</span>
+          <div class="venue"><span class="venue-tag">arXiv 2026</span><em>arXiv preprint arXiv:2612.15352</em>. 2026. <a href="https://github.com/tapeo-ai/robot-daily-exam">Code</a> · <a href="https://www.robot-daily-exam.com/">Project Page</a></div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://arxiv.org/abs/2608.24302">VideoHarness-RSI: Recursive Harness Self-Improvement for Long-Video Understanding with Frozen Vision-Language Models</a></span>
           <div class="authors">Guoyang Xu and <b>Hao Chen</b>.</div>
-          <div class="venue">In <em>NeurIPS 2026 Workshop on Managing Agents that Manage Agents</em>. 2026. <a href="https://github.com/Tencent/VideoHarness-RSI">Code</a></div>
-        </li>
-        <li>
-          <span class="venue-tag">EMNLP 2024</span>
+          <div class="venue"><span class="venue-tag">NeurIPS 2026 Workshop</span>In <em>NeurIPS 2026 Workshop on Managing Agents that Manage Agents</em>. 2026. <a href="https://github.com/Tencent/VideoHarness-RSI">Code</a></div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://aclanthology.org/2024.emnlp-main.333/">Teaching Small Language Models Reasoning through Counterfactual Distillation</a></span>
           <div class="authors">Feng, Tao, Yicheng Li, Li Chenglin, <b>Hao Chen</b>, Fei Yu, and Yin Zhang.</div>
-          <div class="venue">In <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, pp. 5831-5842. 2024.</div>
-        </li>
-        <li>
-          <span class="venue-tag">EMNLP Findings 2024</span>
+          <div class="venue"><span class="venue-tag">EMNLP 2024</span>In <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, pp. 5831-5842. 2024.</div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://aclanthology.org/2024.findings-emnlp.93/">Optimizing Instruction Synthesis: Effective Exploration of Evolutionary Space with Tree Search</a></span>
           <div class="authors">Chenglin, Li, Qianglong Chen, Zhi Li, Feng Tao, Yicheng Li, <b>Hao Chen</b>, Fei Yu, and Yin Zhang.</div>
-          <div class="venue">In <em>Findings of the Association for Computational Linguistics: EMNLP 2024</em>, pp. 1707-1721. 2024.</div>
-        </li>
-        <li>
-          <span class="venue-tag">AAAI 2024</span>
+          <div class="venue"><span class="venue-tag">EMNLP Findings 2024</span>In <em>Findings of the Association for Computational Linguistics: EMNLP 2024</em>, pp. 1707-1721. 2024.</div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/29381">MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction</a></span>
           <div class="authors">Hao Qian, Hongting Zhou, Qian Zhao, <b>Hao Chen</b>, Hongxiang Yao, Jingwei Wang, Ziqi Liu, Fei Yu, Zhiqiang Zhang, and Jun Zhou.</div>
-          <div class="venue"><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>. Vol. 38. No. 13. 2024.</div>
-        </li>
-        <li>
-          <span class="venue-tag">Robotica 2021</span>
+          <div class="venue"><span class="venue-tag">AAAI 2024</span><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>. Vol. 38. No. 13. 2024.</div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://doi.org/10.1017/S0263574720001046">Self-localization in highly dynamic environments based on dual-channel unscented particle filter</a></span>
           <div class="authors"><b>Hao Chen</b>, Chengju Liu, and Qijun Chen.</div>
-          <div class="venue"><em>Robotica</em> 39.7 (2021): 1216-1229.</div>
-        </li>
-        <li>
-          <span class="venue-tag">IJARS 2020</span>
+          <div class="venue"><span class="venue-tag">Robotica 2021</span><em>Robotica</em> 39.7 (2021): 1216-1229.</div>
+        </div>
+      </li>
+      <li>
+        <div>
           <span class="pub-title"><a href="https://doi.org/10.1177/1729881420941357">Efficient and robust approaches for three-dimensional sound source recognition and localization using humanoid robots sensor arrays</a></span>
           <div class="authors"><b>Hao Chen</b>, Chengju Liu, and Qijun Chen.</div>
-          <div class="venue"><em>International Journal of Advanced Robotic Systems</em> 17.4 (2020): 1729881420941357.</div>
-        </li>
-      </ol>
-    </div>
-  </details>
+          <div class="venue"><span class="venue-tag">IJARS 2020</span><em>International Journal of Advanced Robotic Systems</em> 17.4 (2020): 1729881420941357.</div>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-  <details class="log" id="contact" open>
-    <summary><span class="caret">▾</span><span class="idx">06</span><h2>Contact</h2><span class="cmd">cat contact</span><span class="count">2 addresses</span></summary>
-    <div class="log-body">
-      <ul class="contact">
-        <li><a href="mailto:chenhao_ch@163.com">chenhao_ch@163.com</a></li>
-        <li><a href="mailto:haochen2115@gmail.com">haochen2115@gmail.com</a></li>
-      </ul>
-    </div>
-  </details>
-</main>
+  <section>
+    <h2>Contact</h2>
+    <p class="inline-list">
+      <span><a href="mailto:chenhao_ch@163.com">chenhao_ch@163.com</a></span><span><a href="mailto:haochen2115@gmail.com">haochen2115@gmail.com</a></span>
+    </p>
+  </section>
 
-<div class="status" aria-hidden="true">
-  <span class="mode">NORMAL</span>
-  <span class="seg path">~/hao-chen/index.html</span>
-  <span class="seg">§<b id="st-sec">home</b></span>
-  <span class="grow"></span>
-  <span class="seg hint">1–6 jump · e expand/collapse</span>
-  <span class="seg" id="st-pct">0%</span>
 </div>
-
-<script src="/assets/site.js"></script>
 </body>
 </html>
