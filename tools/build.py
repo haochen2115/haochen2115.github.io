@@ -8,6 +8,7 @@ Entries of type "project" have an "href" (repo or page) instead of a slug and ar
 It writes:
   - blog/index.html (the Blog tab: every post, reports and essays, newest first)
   - the "Recent" list on the homepage, between the build:recent markers
+  - the view count at the end of every page of a hosted post (assets/views.js does the counting)
   - redirect pages for every old address listed under moved_from / moved_indexes
 """
 import datetime
@@ -43,6 +44,9 @@ def nav(active):
     return f'<nav class="site-nav"><a class="brand" href="/">Hao Chen</a><div class="tabs">{links}</div></nav>'
 
 
+VIEWS_JS = '<script type="module" src="/assets/views.js"></script>'
+
+
 def shell(title, description, active, body, script=""):
     return f"""<!doctype html>
 <html lang="en">
@@ -61,6 +65,7 @@ def shell(title, description, active, body, script=""):
   {nav(active)}
 {body}
 </div>{script}
+{VIEWS_JS}
 </body>
 </html>
 """
@@ -73,18 +78,20 @@ def url(p):
     return p["href"] if p.get("href") else f"/blog/{p['slug']}/"
 
 
-def row(d, p, show_tags=True):
+def row(d, p, on_blog=True):
     types = {t["id"]: t["name"] for t in d["types"]}
     tags = "".join(
         f'<button type="button" class="tag" data-tag="{e(t)}">{e(t)}</button>'
         for t in p.get("tags", [])
-    ) if show_tags else ""
+    ) if on_blog else ""
+    # Only posts hosted here have a count; assets/views.js fills it in.
+    views = f'<span class="views" data-views="/blog/{p["slug"]}" hidden></span>' if on_blog and p.get("slug") else ""
     links = ([{"label": "中文", "href": url(p) + p["zh"]}] if p.get("zh") else []) + p.get("links", [])
     extra = "".join(f' <a class="extra" href="{e(l["href"])}">{e(l["label"])}</a>' for l in links)
     desc = f"\n          <p>{e(p.get('desc', ''))}{extra}</p>" if p.get("desc") or extra else ""
     return f"""      <li class="row" data-type="{p['type']}" data-tags="{e('|'.join(p.get('tags', [])))}">
         <span class="row-date">{p['date']}</span>
-        <div><a class="row-title" href="{e(url(p))}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span>{tags}{desc}</div>
+        <div><a class="row-title" href="{e(url(p))}">{e(p['title'])}</a><span class="kind">{types[p['type']]}</span>{tags}{views}{desc}</div>
       </li>"""
 
 
@@ -167,7 +174,7 @@ def build_home(d):
     home = ROOT / "index.html"
     s = home.read_text(encoding="utf-8")
     a, b = s.index(start) + len(start), s.index(end)
-    rows = "\n".join(row(d, p, show_tags=False) for p in newest(d)[:5])
+    rows = "\n".join(row(d, p, on_blog=False) for p in newest(d)[:5])
     block = f"""
     <ol class="rows">
 {rows}
@@ -175,6 +182,35 @@ def build_home(d):
     <p class="more"><a href="/blog/">All posts →</a></p>
     """
     home.write_text(s[:a] + block + s[b:], encoding="utf-8")
+
+
+# ---------------------------------------------------------------- view counts on posts
+
+START, END = "<!-- build:views -->", "<!-- /build:views -->"
+
+
+def build_views(d):
+    """Add the view count to the end of every page of a hosted post."""
+    n = 0
+    for p in d["posts"]:
+        if not p.get("slug"):
+            continue
+        root = ROOT / "blog" / p["slug"]
+        for f in root.rglob("*.html"):
+            s = f.read_bytes().decode("utf-8")
+            if START in s:
+                s = s[:s.index(START)] + s[s.index(END) + len(END):]
+            # A page that only offers the choice of language is not a read.
+            if not (f == root / "index.html" and (root / "en" / "index.html").exists()):
+                zh = "zh" in f.relative_to(root).as_posix()
+                script = "" if VIEWS_JS in s else VIEWS_JS
+                block = (f'{START}<p data-count="page_pv" lang="{"zh" if zh else "en"}" hidden style="margin:32px 0 40px;'
+                         f'text-align:center;font-size:13px;opacity:.55"></p>{script}{END}')
+                i = s.rindex("</body>")
+                s = s[:i] + block + s[i:]
+                n += 1
+            f.write_bytes(s.encode("utf-8"))
+    return n
 
 
 # ---------------------------------------------------------------- redirects
@@ -255,6 +291,7 @@ def main():
     d = load()
     build_blog(d)
     build_home(d)
+    print("post pages with view counts:", build_views(d))
     print("redirect pages:", build_redirects(d))
 
 
