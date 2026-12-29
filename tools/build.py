@@ -15,6 +15,7 @@ import datetime
 import html
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -78,14 +79,27 @@ def url(p):
     return p["href"] if p.get("href") else f"/blog/{p['slug']}/"
 
 
+def repo(p):
+    """owner/name of a project's GitHub repo, from its href or links."""
+    for href in [p.get("href", "")] + [l["href"] for l in p.get("links", [])]:
+        m = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)", href)
+        if m:
+            return m[1]
+    return None
+
+
 def row(d, p, on_blog=True):
     types = {t["id"]: t["name"] for t in d["types"]}
     tags = "".join(
         f'<button type="button" class="tag" data-tag="{e(t)}">{e(t)}</button>'
         for t in p.get("tags", [])
     ) if on_blog else ""
-    # Only posts hosted here have a count; assets/views.js fills it in.
-    views = f'<span class="views" data-views="/blog/{p["slug"]}" hidden></span>' if on_blog and p.get("slug") else ""
+    # Posts hosted here show views, projects show GitHub stars; assets/views.js fills both in.
+    views = ""
+    if on_blog and p.get("slug"):
+        views = f'<span class="views" data-views="/blog/{p["slug"]}" hidden></span>'
+    elif on_blog and p["type"] == "project" and repo(p):
+        views = f'<span class="views" data-stars="{e(repo(p))}" hidden></span>'
     links = ([{"label": "中文", "href": url(p) + p["zh"]}] if p.get("zh") else []) + p.get("links", [])
     extra = "".join(f' <a class="extra" href="{e(l["href"])}">{e(l["label"])}</a>' for l in links)
     desc = f"\n          <p>{e(p.get('desc', ''))}{extra}</p>" if p.get("desc") or extra else ""

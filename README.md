@@ -9,7 +9,7 @@ Personal homepage and blog, served at https://haochen2115.github.io/.
 | `blog/index.html` | The Blog tab. Generated. |
 | `content/writing.json` | Every entry on the Blog tab: title, date, type (`report`, `essay` or `project`), tags, links, old addresses. |
 | `tools/build.py` | Regenerates the Blog tab, the homepage list, and redirect pages. |
-| `assets/views.js` | View counts, from [Vercount](https://github.com/EvanNotFound/vercount). English and Chinese pages of a post share one count. |
+| `assets/views.js` | View counts, from [Vercount](https://github.com/EvanNotFound/vercount). English and Chinese pages of a post share one count. Projects on the Blog tab show their GitHub stars instead, read through shields.io. Zero counts stay hidden. |
 | `assets/site.css` | Shared style for the homepage and the Blog tab. |
 
 Entries come in three types, shown as labels with a filter on the Blog tab:

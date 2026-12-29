@@ -36,3 +36,16 @@ function show(el, n) {
 document.querySelectorAll("[data-views]").forEach(el => {
   read(el.dataset.views).then(d => show(el, d.page_pv)).catch(() => {});
 });
+
+// Blog tab: GitHub stars of each project. Read through shields.io, because GitHub's own API allows
+// only 60 anonymous requests an hour per address. Large counts come back shortened, like "1.2k".
+document.querySelectorAll("[data-stars]").forEach(el => {
+  fetch(`https://img.shields.io/github/stars/${el.dataset.stars}.json`, { referrerPolicy: "no-referrer" })
+    .then(r => r.json())
+    .then(({ value }) => {
+      if (!/^[\d.]+[kM]?$/.test(value) || value === "0") return;
+      el.textContent = `★ ${value}`;
+      el.title = "GitHub stars";
+      el.hidden = false;
+    }).catch(() => {});
+});
